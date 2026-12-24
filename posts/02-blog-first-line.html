@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://roshalde1567.github.io/assets/ep2-ai-firstline-4panel-text.png">
   <meta property="og:locale" content="ko_KR">
   <meta property="article:published_time" content="2026-12-17">
-  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-24">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="블로그 글 1시간 썼는데 조회수 5회? AI한테 그냥 써 달라고 하면 망하는 이유">
   <meta name="twitter:description" content="글은 내가, AI는 편집장 — 첫 문장을 살리는 프롬프트">
@@ -29,7 +29,7 @@
     "description": "AI가 써 준 글은 끝에 교훈부터 붙입니다. 글은 내가, AI는 편집장 — 첫 문장을 살리는 복사용 프롬프트와 전·후 예시, 맘카페·학원 안내문 적용 팁을 정리했습니다.",
     "image": "https://roshalde1567.github.io/assets/ep2-ai-firstline-4panel-text.png",
     "datePublished": "2026-12-17",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-24",
     "inLanguage": "ko-KR",
     "author": { "@type": "Person", "name": "하마" },
     "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
@@ -218,6 +218,50 @@
             <li>제목만 읽어도 누구에게 필요한 글인지 알 수 있는가?</li>
           </ol>
 
+          <h2>첫 문장을 고칠 때 자주 하는 실수 3가지</h2>
+          <p>
+            편집장 프롬프트를 써도 “별로 안 달라졌다”고 느껴진다면, 보통 아래 세 가지 중 하나를 놓친 탓입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">이렇게 부탁하면</th>
+                  <th scope="col">왜 그대로일까요</th>
+                  <th scope="col">이렇게 바꿔 말해요</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>“자연스럽게 고쳐 줘”</strong></td>
+                  <td>무엇을 바꿀지 알려 주지 않아서 교훈과 인사가 그대로 남습니다.</td>
+                  <td>“맨 앞에 결과를 쓰고, 끝의 교훈은 빼 줘.”</td>
+                </tr>
+                <tr>
+                  <td><strong>“예쁘게 다듬어 줘”</strong></td>
+                  <td>단어만 바뀌고 문장 순서는 그대로라 첫 문장이 여전히 밋밋합니다.</td>
+                  <td>“첫 문장에 가장 궁금할 사실이 오게 순서를 바꿔 줘.”</td>
+                </tr>
+                <tr>
+                  <td><strong>“내용도 좀 살찌게 써 줘”</strong></td>
+                  <td>원문에 없던 숫자나 일이 덧붙어 사실과 달라질 수 있습니다.</td>
+                  <td>“원래 글에 없는 내용은 더하지 말고 고쳐 줘.”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>제목과 첫 문장은 한 세트로 봅니다</h2>
+          <p>
+            첫 문장만 고치고 제목을 그대로 두면 아쉬워요. 검색 결과나 목록에서는 제목을 먼저 보고 들어오기 때문입니다.
+            제목에는 ‘누구에게 필요한 글인지’와 ‘무엇에 대한 글인지’가 함께 보이게 쓰고, 첫 문장은 그 제목이 약속한 내용을 바로 이어 주세요.
+          </p>
+          <ul>
+            <li><strong>제목</strong> — “맘카페 김장 후기”보다 “아이와 김장한 날, 맘카페에 쓴 첫 문장”처럼 대상과 내용이 보이게</li>
+            <li><strong>첫 문장</strong> — “오늘 아이와 함께 김장을 했어요.”처럼 날짜·사람·한 일이 들어가면 검색 결과에서도 눈에 띄기 쉬워요</li>
+            <li><strong>둘째 문장</strong> — 첫 문장이 궁금하게 만든 ‘왜, 어떻게’를 바로 풀어 주면 글이 끊기지 않고 이어집니다</li>
+          </ul>
+
           <h2>자주 묻는 질문</h2>
           <div class="faq">
             <details>
@@ -231,6 +275,14 @@
             <details>
               <summary>글자 수 제한도 걸 수 있나요?</summary>
               <p>됩니다. 프롬프트에 “300자 이내”, “800자 이내”처럼 적어 주면 그 분량에 맞춰 고쳐 줍니다.</p>
+            </details>
+            <details>
+              <summary>고치고 나니 글이 더 길어졌어요</summary>
+              <p>“교훈과 인사 빼고 300자 이내로”처럼 <strong>뺄 것</strong>과 <strong>분량</strong>을 같이 적어 주세요. “짧게”만 적으면 얼마나 짧게인지 알기 어려워 AI가 덧붙이는 경우가 있습니다.</p>
+            </details>
+            <details>
+              <summary>AI가 쓴 글을 그대로 올려도 되나요?</summary>
+              <p>플랫폼마다 AI 활용 글에 대한 운영 정책이 다를 수 있어 각 서비스의 안내를 확인해 주세요. 이 글의 방식은 초안을 <strong>내가 쓰고</strong> AI에게는 순서와 문장을 다듬는 일만 맡기는 것이라, 내용에 책임을 지기 쉽다는 점도 장점입니다.</p>
             </details>
           </div>
 
