@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-8227019945860258">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8227019945860258" crossorigin="anonymous"></script>
+  <title>AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기 | 하마의 AI 실전 노트</title>
+  <meta name="description" content="Tripo H3.5로 만든 스노우글로브(XMA01)의 유리 돔이 투명 유리가 아니라 불투명한 흰빛 껍질로 구워졌습니다. Blender 4.3.2에서 meshopt 압축을 풀고 바깥 흰 껍질만 제거한 뒤, 진짜 투명 유리 돔(IOR 1.45, transmission 1.0)과 눈 메시 65개를 넣은 제작기입니다. 실측 69메시·4,167,038 tris, 최종 쇼케이스 V07 Smooth(12.75초·무음), 확인하지 못한 것까지 그대로 적었습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/p13-xma01-snowglobe-making.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기">
+  <meta property="og:description" content="Tripo H3.5 원본 유리 돔이 불투명한 흰빛 껍질로 구워졌습니다. 바깥 흰 껍질 864,010 tris만 걷어 내고 투명 유리 돔(IOR 1.45, transmission 1.0)과 눈 메시 65개를 새로 넣은 실측 제작기. 최종 V07 Smooth(12.75초·무음) 포함.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/p13-xma01-snowglobe-making.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/p13-xma01-cover.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기">
+  <meta name="twitter:description" content="Tripo H3.5 스노우글로브 유리 돔 교체 제작기 — 흰 껍질 864,010 tris 제거, 투명 유리 IOR 1.45·transmission 1.0, 눈 메시 65개, 실측 69메시·4,167,038 tris">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/p13-xma01-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기",
+    "description": "Tripo H3.5로 만든 스노우글로브(XMA01)의 유리 돔이 투명 유리가 아니라 불투명한 흰빛 껍질로 구워졌습니다. Blender 4.3.2에서 meshopt 압축을 풀고 바깥 흰 껍질만 제거한 뒤, 진짜 투명 유리 돔(IOR 1.45, transmission 1.0)과 눈 메시 65개를 넣은 제작기입니다.",
+    "image": "https://roshalde1567.github.io/assets/p13-xma01-cover.jpg",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/p13-xma01-snowglobe-making.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정", "item": "https://roshalde1567.github.io/posts/p13-xma01-snowglobe-making.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>AI 3D 제작기</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">AI 3D 제작기</span>
+            <time datetime="2026-12-25">2026. 12. 25.</time>
+            <span>읽는 시간 약 11분</span>
+          </div>
+          <h1>AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기</h1>
+          <p class="lead">
+            2026년 12월 24일, <strong>Tripo H3.5</strong>로 스노우글로브 오르골 모델 하나를 만들었습니다. 작업명은 <strong>XMA01</strong>입니다.
+            형태는 원화를 잘 따라갔는데, 유리 돔이 맑은 유리가 아니라 <strong>불투명한 흰빛 껍질</strong>로 나왔습니다.
+            이 글은 그 흰 껍질을 걷어 내고 <strong>Blender 4.3.2</strong>에서 진짜 투명 유리 돔으로 바꾼 과정과 결과를,
+            확인한 것과 확인하지 못한 것을 나눠 적은 제작기입니다.
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-cover.jpg" width="900" height="1600" alt="투명한 유리 돔 안에 눈 덮인 지붕의 통나무 오두막, 빨간 양말, 전나무, 따뜻한 창불이 보이는 스노우글로브 오르골. 황동 장식과 호두나무 받침 옆면에 태엽 열쇠가 달려 있고, 위쪽에 Christmas Under Glass 라는 타이틀이 있다.">
+            <figcaption>XMA01 최종 승인본 V07 Smooth — ‘Christmas Under Glass’ (실제 Cycles 렌더 기반)</figcaption>
+          </figure>
+
+          <h2>결론 먼저 — 3줄 요약</h2>
+          <ul class="checklist">
+            <li><strong>무엇이 문제였나:</strong> Tripo H3.5로 만든 XMA01은 1메시·1재질 모델 하나에, 유리가 투명하지 않은 흰빛 껍질로 구워진 상태였습니다.</li>
+            <li><strong>어떻게 고쳤나:</strong> Blender 4.3.2가 meshopt 압축을 바로 열지 못해 오픈소스 meshoptimizer로 먼저 풀었고, 바깥 흰 껍질만 제거한 뒤 진짜 투명 유리 돔(IOR 1.45, transmission 1.0)과 돔 안쪽 눈 메시 65개를 새로 넣었습니다.</li>
+            <li><strong>결과와 한계:</strong> 최종 승인 쇼케이스 V07 Smooth(12.75초·무음, 실제 Cycles 렌더 기반)와 제작 과정 영상(14.54초)을 완성했습니다. 다만 와이어프레임 컷은 없고, BEFORE/AFTER는 같은 카메라가 아니며, 후면·360°·게임 레디는 검증하지 않았습니다.</li>
+          </ul>
+
+          <p>
+            먼저 분명히 해 둘 점이 있습니다. 유리가 깨진 것이 아닙니다. 원화에서는 맑게 비치는 유리였는데, AI가 만든 파일에서는 투명 유리가
+            <strong>불투명한 흰빛으로 구워진</strong> 상태였습니다. 그래서 깨진 곳을 붙이는 수리가 아니라, 흰 껍질을 걷어 내고 투명 유리를 새로 씌우는 작업이었습니다.
+            이 글의 수치는 2026-12-25 기준으로 실제 작업 파일과 작업 기록에서 확인한 값만 적었고, 끝난 일과 아직 확인되지 않은 일은 표에서 구분해 적었습니다.
+          </p>
+
+          <h2>1. 먼저, 어떤 모델을 만들었나 (원본 실측)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">실제 값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>작업명</strong></td><td>XMA01 스노우글로브 오르골</td></tr>
+                <tr><td><strong>생성 도구</strong></td><td>Tripo H3.5 — Geometry &amp; Texture, Ultra Mesh Quality, 4K, PBR, 폴리곤 상한 5,000,000</td></tr>
+                <tr><td><strong>입력</strong></td><td>45도 원화 1장 (1024×1024 PNG)</td></tr>
+                <tr><td><strong>원본 파일</strong></td><td>GLB 48,425,420 bytes (glTF 2.0 binary, gltfpack 1.2)</td></tr>
+                <tr><td><strong>압축 확장</strong></td><td><code>KHR_mesh_quantization</code>, <code>EXT_meshopt_compression</code></td></tr>
+                <tr><td><strong>기하</strong></td><td>4,988,004 tris · 2,577,159 verts</td></tr>
+                <tr><td><strong>메시·재질</strong></td><td>1 mesh · 1 material (4K PBR 3맵, <code>alphaMode</code> 없음)</td></tr>
+                <tr><td><strong>내장 텍스처</strong></td><td>4096×4096 3맵 (Color JPEG 3.73MB · ORM JPEG 2.14MB · NormalGL PNG 11.20MB)</td></tr>
+                <tr><td><strong>크레딧</strong></td><td>3,025 → 2,955 (−70크레딧, 추가 결제 0)</td></tr>
+                <tr><td><strong>생성일</strong></td><td>2026-12-24 KST</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            원화를 기준으로 눈을 대 보니 오두막의 눈 지붕과 따뜻한 창, 굴뚝, 전나무, 빨간 양말, 랜턴, 눈 쌓인 바닥,
+            흙빛·황동 장식 받침, 옆면의 태엽 열쇠까지 구현돼 있었습니다. 형태는 원화를 잘 따라갔습니다.
+            문제는 유리 돔이었습니다. 완전 투명이 아니라 서리 낀 반투명·흰빛 글라스로 표현됐고, 클레이 화면에서는 돔 좌상단에 미세한 물결 아티팩트도 보였습니다.
+            그래서 재생성 없이 <strong>기존 GLB만 편집</strong>하는 방향으로 정했습니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-anchor.jpg" width="1000" height="1000" alt="Tripo H3.5에 입력한 45도 원화. 맑은 유리 돔 안에 눈 덮인 지붕의 통나무 오두막, 빨간 양말, 전나무, 랜턴, 눈이 보이고 황동 장식의 호두나무 받침 옆면에 태엽 열쇠가 달려 있다." loading="lazy">
+            <figcaption>Tripo H3.5에 넣은 45도 원화(입력 이미지, 1024×1024) — 맑은 유리 돔 안에 오두막과 눈이 보입니다.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-clay.jpg" width="1400" height="715" alt="Tripo H3.5 뷰어의 클레이(솔리드) 뷰 화면 캡처. 유리 돔이 통째로 흰 무광 형상으로 보이고, 오른쪽 위에 Faces 4988004, Vertices 2577159 라고 표시되어 있다." loading="lazy">
+            <figcaption>Tripo H3.5 클레이(솔리드) 뷰 — Faces 4,988,004 · Vertices 2,577,159. 돔이 통째로 흰 형상인 것을 확인할 수 있습니다.</figcaption>
+          </figure>
+
+          <h2>2. 무엇이 문제였나 — “1 메시 · 1 재질”의 벽</h2>
+          <p>
+            AI가 만든 3D 파일을 열어 보면 먼저 확인하는 것이 있습니다. <strong>메시가 몇 개인지, 재질이 몇 개인지</strong>입니다.
+            이번 원본은 1 메시·1 재질이었습니다.
+          </p>
+          <p>
+            이게 왜 문제일까요. 유리 돔과 안쪽 오두막·전나무·랜턴이 모두 <strong>하나의 재질</strong>에 묶여 있습니다.
+            1메시·1재질이라도 면을 선택해 별도 재질을 할당하는 것 자체는 가능합니다. 다만
+            <strong>유리 면을 먼저 분리하거나 따로 할당하지 않고 기존 공용 재질만 수정하면 안쪽도 함께 영향받습니다.</strong>
+            그래서 유리를 바꾸기 전에 유리 부분을 먼저 떼어 내는 순서를 잡았습니다.
+          </p>
+          <ol>
+            <li>외부 흰 유리 껍질만 분리해서 제거한다.</li>
+            <li>안쪽(오두막·빨간 양말·전나무·랜턴·호두나무·황동 받침·태엽 열쇠)은 형태·재질·UV·텍스처를 건드리지 않고 보존한다.</li>
+            <li>그 위에 진짜 투명 굴절 유리 구체를 새로 씌운다.</li>
+          </ol>
+          <p>
+            이때 주의할 점은 <strong>유리 돔이 안쪽과 붙어 있는지</strong>입니다. 붙어 있으면 분리 범위를 케이스별로 확인해야 하고,
+            지운 범위는 QA 메모에 남겨야 합니다. “유리를 새로 씌웠다”고만 적으면 나중에 무엇이 원본이고 무엇이 새것인지 알 수 없기 때문입니다.
+          </p>
+
+          <h2>3. 첫 관문 — Blender가 meshopt 압축을 열지 못했다</h2>
+          <p>
+            원본 GLB는 gltfpack으로 압축돼 있었습니다. Blender 4.3.2에서 열기를 시도했더니 <code>EXT_meshopt_compression</code>을
+            지원하지 않는다는 오류로 가져오기가 막혔습니다.
+          </p>
+          <p>
+            여기서 포기하지 않고, 오픈소스 <strong>meshoptimizer</strong> 디코더로 로컬에서 압축을 먼저 풀었습니다.
+            그다음 Blender 4.3.2에서 <strong>2,577,159 정점 · 4,988,004 삼각형</strong>을 그대로 가져오는 데 성공했습니다
+            (2026-12-24 10:21:53 KST 작업 기록). 이 단계에서 확인한 것은 “열리고, 원본 수치가 그대로 들어왔다”는 것까지입니다.
+          </p>
+
+          <h2>4. 흰 껍질을 걷어 내고 진짜 유리 돔으로 (최종 결과)</h2>
+          <p>
+            압축을 푼 원본에서 유리 부분을 다시 확인했습니다. 투명해야 할 돔이 지붕·눈 바닥과 붙은 채 흰 껍질로 굳어 있어서,
+            공간과 색을 기준으로 바깥 흰 껍질을 분리해 냈습니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">실제 값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>바깥 흰 껍질 제거</strong></td><td>864,010 tris 제거(1차) + 지붕 주변 잔존 752 tris 추가 제거</td></tr>
+                <tr><td><strong>보존된 내부</strong></td><td>원본 4,123,242 tris · 4K 텍스처 3맵(Color·ORM·Normal)과 UV 유지</td></tr>
+                <tr><td><strong>새 유리 돔</strong></td><td>IOR 1.45 · transmission 1.0 (빛이 재질을 통과해 굴절되는 투명 유리)</td></tr>
+                <tr><td><strong>눈 효과</strong></td><td>눈 바닥 보강 + 돔 안쪽 눈 메시 65개</td></tr>
+                <tr><td><strong>최종 수정본</strong></td><td>69 mesh · 4,167,038 tris (원본 4,988,004 tris에서 바깥 흰 껍질만 제거)</td></tr>
+                <tr><td><strong>재불러오기 확인</strong></td><td>Blender 4.3.2에서 GLB 재임포트 — glass transmission 1.0 / IOR 1.45, 4096² Color·ORM·Normal 확인</td></tr>
+                <tr><td><strong>파일</strong></td><td>원본 48.4MB(48,425,420 bytes) 보존, 수정본은 별도 GLB(ZIP 69,142,584 bytes)로 저장</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            여기서 <code>transmission</code>과 <code>alphaMode</code>는 다릅니다. glTF에서 <code>KHR_materials_transmission</code>은
+            빛이 재질을 통과해 굴절되는 <strong>투명 유리</strong>를 뜻하고, <code>alphaMode</code>는 재질을 알파값으로
+            <strong>반투명</strong>하게 만드는 설정입니다. 원본에는 <code>alphaMode</code>가 없는 대신 돔이 흰빛 껍질로 구워져 있었고,
+            수정본에는 유리 돔에 transmission을 적용했습니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-before.jpg" width="1400" height="715" alt="BEFORE. Tripo 뷰어에 표시된 원본 모델. 유리 돔이 불투명한 흰빛 껍질로 보이고, 안쪽에 오두막과 전나무, 빨간 양말이 보인다. 오른쪽 위에 Faces 4988004, Vertices 2577159." loading="lazy">
+            <figcaption>BEFORE — Tripo H3.5 원본의 유리 돔. 투명하지 않고 불투명한 흰빛 껍질로 구워져 있습니다.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-after.jpg" width="720" height="1280" alt="AFTER. Blender Cycles로 렌더한 모델. 유리 돔이 투명해서 안쪽의 눈 덮인 오두막, 따뜻한 창불, 빨간 양말, 전나무, 랜턴이 선명하게 보이고 돔 안에 작은 눈 입자가 보인다." loading="lazy">
+            <figcaption>AFTER — Blender Cycles 렌더의 투명 유리 돔(IOR 1.45)과 돔 안쪽 눈. 안쪽 오두막과 원본 4K 텍스처는 그대로 보존했습니다.</figcaption>
+          </figure>
+
+          <div class="note">
+            <strong>비교 컷과 관련한 안내</strong>
+            BEFORE와 AFTER는 같은 카메라로 정렬한 비교 컷이 아닙니다. BEFORE는 Tripo 뷰어 화면 캡처, AFTER는 Blender Cycles 렌더입니다.
+          </div>
+
+          <h2>5. 확인된 것 / 아직 확인되지 않은 것</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">상태</th>
+                  <th scope="col">근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>원본 GLB 확보·원본 보존</td><td>확인됨</td><td>원본 파일 그대로 보관</td></tr>
+                <tr><td>meshopt 압축 해제·Blender 4.3.2 가져오기</td><td>확인됨</td><td>2,577,159 verts · 4,988,004 tris</td></tr>
+                <tr><td>외부 흰 유리 껍질 분리·제거</td><td>완료</td><td>864,010 tris + 752 tris 제거</td></tr>
+                <tr><td>새 투명 유리 돔 (IOR 1.45·transmission 1.0)</td><td>완료</td><td>GLB 재임포트에서 재질 확인</td></tr>
+                <tr><td>유리 돔 안쪽 눈 메시</td><td>완료</td><td>눈 메시 65개, Cycles 렌더에서 확인</td></tr>
+                <tr><td>수정본 GLB 재불러오기</td><td>확인됨</td><td>69 mesh · 4,167,038 tris</td></tr>
+                <tr><td>실시간 엔진(EEVEE) 화면 확인</td><td>하지 못함</td><td>환경 오류로 중단, Cycles 오프라인 렌더만 확인</td></tr>
+                <tr><td>쇼케이스 영상 (V07 Smooth, 12.75초·9:16·무음)</td><td>완성·최종 승인</td><td>실제 Cycles 렌더 기반</td></tr>
+                <tr><td>제작 과정 영상 (14.54초·9:16·무음)</td><td>완성</td><td>원화·클레이·4K 맵·전후 비교 수록</td></tr>
+                <tr><td>와이어프레임 컷</td><td>없음</td><td>클레이(솔리드) 뷰 캡처만 보유</td></tr>
+                <tr><td>후면·360° 완성도, 게임 레디</td><td>미검증</td><td>후면 형상 한계 남음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            표에서 “하지 못함·없음·미검증”이 있는 줄을 그대로 남깁니다. 이 글은 완성품을 홍보하는 글이 아니라,
+            AI가 만든 모델을 고칠 때 어디서 막히고 무엇을 먼저 확인해야 하는지를 남기는 기록이기 때문입니다.
+          </p>
+
+          <h2>6. 쇼케이스 영상은 이렇게 만들었습니다</h2>
+          <p>
+            최종 승인본은 <strong>V07 Smooth</strong>(12.75초, 1080×1920 세로, 24fps, 306프레임, 무음)입니다.
+          </p>
+          <ul>
+            <li>실제 Cycles로 렌더한 96프레임(720×1280, 초당 8프레임)을 노이즈 제거와 보간으로 이어 붙여 24프레임 영상으로 만들었습니다.</li>
+            <li>그 실제 렌더 위에 카메라가 천천히 다가갔다 돌아오는 연속 확대·축소(최대 1.69배 추가 크롭)와 타이틀 <code>Christmas Under Glass</code>, <code>Merry Christmas</code> 문구를 2D로 얹었습니다.</li>
+            <li>AI 영상 생성은 쓰지 않았고, 새로 모델을 생성하지도 않았습니다(추가 크레딧 0, 추가 결제 0원).</li>
+          </ul>
+          <p>
+            제작 과정을 담은 별도 영상도 14.54초(1080×1920, 24fps, 무음)로 만들었습니다.
+            순서는 V07 완성 훅 → 원화 → Tripo H3.5 클레이(솔리드) 뷰 → GLB에 들어 있던 4K PBR 맵 3종(Color·ORM·Normal) →
+            유리 교체 전후 → 밤 연출과 역할 자막 → 엔딩입니다.
+          </p>
+          <p>
+            이 과정 영상에는 솔직히 비는 칸이 셋 있습니다. ① 와이어프레임 컷은 보유하지 않아 클레이(솔리드) 뷰만 넣었습니다.
+            ② 유리 교체 전후는 같은 카메라로 맞춘 비교 컷이 아닙니다. ③ 텍스처는 매핑 화면 캡처가 아니라 원본 GLB에 들어 있던 4K 맵을 그대로 꺼낸 것입니다.
+          </p>
+
+          <h2>7. AI 3D 모델을 받았을 때 먼저 확인하는 것 (복사용 체크리스트)</h2>
+          <p>
+            이번처럼 AI가 만든 모델을 열어 볼 때 아래 순서로 적어 두면 나중에 무엇을 확인했는지 분명해집니다.
+            그대로 복사해서 쓰셔도 됩니다.
+          </p>
+          <ul class="checklist">
+            <li><strong>파일 형식·용량·생성기</strong> — GLB인지, gltfpack 같은 압축이 쓰였는지</li>
+            <li><strong>tris · verts 수</strong> — 원본과 수정본 각각</li>
+            <li><strong>메시 수 · 재질 수 · <code>alphaMode</code></strong> — 투명해야 할 부분이 불투명으로 구워지지 않았는지</li>
+            <li><strong>텍스처 해상도·맵 종류</strong> — Color·ORM·Normal 등</li>
+            <li><strong>압축 확장</strong> — EXT_meshopt_compression 등, 쓰는 도구가 바로 열 수 있는지</li>
+            <li><strong>원본 파일 보존 여부와 새 파일명</strong></li>
+            <li><strong>삭제·수정한 범위</strong> — 어떤 부품을 지우고 새로 만들었는지</li>
+            <li><strong>확인한 것과 확인하지 않은 것</strong></li>
+          </ul>
+
+          <h2>8. 복사용 프롬프트 — 검수 메모 초안 정리</h2>
+          <p>
+            3D 도구에 직접 넣는 프롬프트가 아니라, 작업 기록을 QA 메모로 정리할 때 쓰는 프롬프트입니다.
+            예시 값은 이번 XMA01 실측값입니다.
+          </p>
+          <div class="prompt"><span class="label">복사용 프롬프트 — QA 메모 정리</span>너는 3D 에셋 작업 기록을 검수(QA) 메모로 정리하는 도우미야.
+아래 실측값을 쓰기 좋은 표로 정리해 줘.
+- 원본: GLB 48,425,420 bytes, glTF 2.0 binary, gltfpack 1.2, EXT_meshopt_compression, 4,988,004 tris, 2,577,159 verts, 1 mesh, 1 material(4K PBR 3맵, alphaMode 없음)
+- 진행: meshoptimizer로 압축 해제 후 Blender 4.3.2에서 2,577,159 verts / 4,988,004 tris 가져오기 성공 (2026-12-24 10:21:53 KST)
+- 수정: 바깥 흰 껍질 864,010 tris + 752 tris 제거, 내부 4,123,242 tris·4K 3맵 유지, 새 유리 돔 IOR 1.45·transmission 1.0, 눈 메시 65개, 최종 69 mesh·4,167,038 tris, GLB 재임포트에서 transmission 1.0·IOR 1.45 확인
+- 확인 못 한 것: EEVEE 실시간 화면, 와이어프레임 컷, 같은 카메라 전후 비교, 후면·360° 완성도, 게임 레디
+조건:
+① 완료된 것과 아직 확인되지 않은 것을 표에서 다른 표시로 나눠 줘
+② 내가 적지 않은 수치·결과·날짜는 지어내지 말고 "기록 없음"으로 남겨 줘
+③ 다음에 확인할 항목 5개를 질문 형태로 적어 줘
+④ 표 아래에 "원본 보존·새 파일명·추가 과금 0원" 확인란을 넣어 줘</div>
+
+          <h2>9. 자주 묻는 질문</h2>
+          <h3>Q. 유리가 깨진 모델인가요?</h3>
+          <p>A. 물리적으로 깨진 것이 아니라, AI가 투명 유리를 불투명한 흰빛 껍질로 구워 낸 상태였습니다. 그래서 깨진 부분을 붙이는 수리가 아니라, 흰 껍질을 걷어 내고 투명 유리를 새로 씌우는 작업을 했습니다.</p>
+          <h3>Q. 왜 다시 생성하지 않고 블렌더에서 고치나요?</h3>
+          <p>A. 형태와 내부 구성은 원화를 잘 따라갔기 때문에, 다시 생성하면 그 형태를 잃거나 또 다른 문제가 생길 수 있습니다. 그래서 원본 GLB는 그대로 두고 유리만 편집하는 쪽으로 정했습니다. 재생성에 따른 추가 크레딧 차감도 없습니다.</p>
+          <h3>Q. 이 모델은 지금 살 수 있나요?</h3>
+          <p>A. 아닙니다. 이 글을 쓰는 시점에는 판매·공개가 결정되지 않았습니다. 판매 여부가 정해지면 별도로 안내하겠습니다.</p>
+          <h3>Q. 스노우글로브 눈 효과는 GLB 파일만 받으면 움직이나요?</h3>
+          <p>A. glTF에는 파티클 표준이 없습니다. 이번에는 GLB 안에 눈 메시 65개를 넣어 정적인 눈을 만들고, 움직이는 눈은 영상(실제 렌더)에서 보여 줍니다. GLB 단독으로 어디까지 보이는지와 영상에서 어디까지 움직이는지 구분해서 적었습니다.</p>
+          <h3>Q. 챌린지에는 출품했나요?</h3>
+          <p>A. Tripo의 크리스마스 챌린지(Nostalgic Christmas, 마감 2026-12-26 00:59 KST)에 이 모델을 출품 준비 중입니다. 이 글을 정리한 시점까지 제출 완료는 확인되지 않았고, 영상이 쓰이는 H3.5 Creator Challenge(마감 2027-02-14 17:00 KST)에도 제출 여부는 아직입니다. 제출 결과는 나중에 별도로 안내하겠습니다.</p>
+          <h3>Q. AI 3D 모델을 그대로 팔 수 있나요?</h3>
+          <p>A. 도구의 약관에 따라 사용 조건이 다릅니다. 이번 모델은 Tripo H3.5로 만들었고, 판매·제출 전에 약관과 이용 조건을 확인한 뒤 결정합니다.</p>
+
+          <h2>10. 하마 아빠의 한 줄</h2>
+          <p><strong>잘 만든 모델도, 유리 한 겹은 직접 확인해야 한다.</strong></p>
+          <p>여러분은 AI 3D 모델을 받았을 때 어디를 먼저 확인하시나요? 댓글로 알려 주세요.</p>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="mossbound-sentinel-making.html">Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시·44,000 tris 제작기 →</a>
+          </div>
+
+          <p class="post-footer-note">
+            이 글의 수치는 2026-12-25 기준으로 실제 작업 파일과 작업 기록에서 확인한 값만 적었으며, 확인하지 못한 항목은 표에 그대로 표시했습니다.
+            이 글은 AI 도구의 도움을 받아 정리했습니다. 기준일 2026-12-25. 정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
