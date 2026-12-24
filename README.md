@@ -10,7 +10,7 @@
 
 - 2026-12-24 이전까지는 `roshalde1567/hama-ai-blog` 저장소의 `https://roshalde1567.github.io/hama-ai-blog/` 경로에서 운영했습니다.
 - 루트 승격 이후 새 주소는 `https://roshalde1567.github.io/` 하나이며, 모든 파일의 링크·`canonical`·`og:url`·`sitemap.xml`·`robots.txt`가 루트 기준으로 바뀌었습니다.
-- 옛 경로는 `hama-ai-blog` 저장소에 안내용 리디렉션 페이지를 남길 예정입니다(루트 배포 후 HTTP 200 확인 뒤).
+- 옛 경로는 2026-12-24 `hama-ai-blog` 저장소에 안내용 리디렉션 페이지(`canonical` + `meta refresh`)로 바꿔 두었습니다. 각 옛 페이지는 같은 경로의 새 루트 주소로 이동합니다.
 
 ## 구성
 
