@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>삐걱거리는 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법 | 하마의 AI 실전 노트</title>
+  <meta name="description" content="삐걱거리는 의자·뻑뻑한 서랍이 생겼을 때 공구부터 들지 말고 AI에게 먼저 물어보세요. ① 고장 부위 사진 한 장, ② 부품 이름부터 묻기, ③ 증상과 가진 공구로 할 일 3줄 받기 — 초보 아빠가 부품 이름부터 묻는 3단계와 복사용 프롬프트 3종을 정리했습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/09-home-repair-ai.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="삐걱거리는 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법">
+  <meta property="og:description" content="고장 부위 사진 한 장 → 부품 이름부터 묻기 → 증상·가진 공구로 할 일 3줄. 공구부터 들지 않고 AI에게 먼저 물어보는 초보 아빠 3단계와 복사용 프롬프트 3종을 정리했습니다.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/09-home-repair-ai.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/ep9-home-repair-4panel-text.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="삐걱거리는 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법">
+  <meta name="twitter:description" content="사진 한 장 → 부품 이름 → 할 일 3줄. 공구부터 들지 말고 AI에게 먼저 물어보는 초보 아빠 3단계">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/ep9-home-repair-4panel-text.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "삐걱거리는 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법",
+    "description": "삐걱거리는 의자·뻑뻑한 서랍이 생겼을 때 공구부터 들지 말고 AI에게 먼저 물어보세요. ① 고장 부위 사진 한 장, ② 부품 이름부터 묻기, ③ 증상과 가진 공구로 할 일 3줄 받기 — 초보 아빠가 부품 이름부터 묻는 3단계와 복사용 프롬프트 3종을 정리했습니다.",
+    "image": "https://roshalde1567.github.io/assets/ep9-home-repair-4panel-text.png",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/09-home-repair-ai.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "삐걱 의자·뻑뻑한 서랍, AI에게 먼저 물어보는 법", "item": "https://roshalde1567.github.io/posts/09-home-repair-ai.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>집 안 수리·정리</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">집 안 수리·정리</span>
+            <time datetime="2026-12-20">2026. 12. 20.</time>
+            <span>읽는 시간 약 7분</span>
+          </div>
+          <h1>삐걱거리는 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법</h1>
+          <p class="lead">
+            의자가 삐걱거리고 서랍이 뻑뻑할 때, 공구부터 들지 말고 AI한테 먼저 물어보세요. <strong>① 고장 부위 사진 한 장</strong>, <strong>② 부품 이름부터 묻기</strong>, <strong>③ 증상과 가진 공구를 알려 주고 할 일 3줄 받기</strong> — 이 순서면 초보 아빠도 고장을 키우지 않고 오늘 안에 하나는 고칠 수 있어요.<br>
+            ‘척척 고치는 아빠인 척’과 ‘부품 이름도 모르는 실제 나’를 대조한 9화 4컷 만화와 복사용 프롬프트 3종을 정리했습니다.
+            <br><small>※ 이 글과 만화에 나오는 인물·대화, 예시와 전·후 내용은 이해를 돕기 위한 가상의 예시입니다.</small>
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+          <figure class="figure">
+            <img src="../assets/ep9-cover.png" width="800" height="500" alt="하마와 김양봇 9화 커버 카드. 삐걱 의자·뻑뻑한 서랍, AI에게 먼저 물어보는 법 — 초보 아빠가 부품 이름부터 묻는 3단계">
+            <figcaption>9화 커버 — 삐걱 의자·뻑뻑한 서랍, AI에게 먼저 물어보는 법</figcaption>
+          </figure>
+
+          <p>
+            의자가 삐걱거리고 서랍이 뻑뻑할 때, 공구부터 들지 말고 AI한테 먼저 물어보세요.
+            ① 고장 부위 사진 한 장 찍기, ② 부품 이름부터 묻기, ③ 증상과 가진 공구를 알려 주고 할 일 3줄 받기 —
+            이 순서면 초보 아빠도 고장을 키우지 않고 오늘 안에 하나는 고칠 수 있어요.
+            (이 글의 대화와 예시는 설명을 위한 가상의 예시입니다.)
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/ep9-summary.png" width="800" height="564" alt="3줄 요약 카드. 1. 고장 부위 사진 한 장을 찍어요 — 부품 모양부터 보여 주기. 2. 부품 이름·증상·가진 공구를 알려 주고 할 일 3줄만 받아요. 3. 전기·가스·수도는 직접 만지지 말고 전문가에게!" loading="lazy">
+            <figcaption>바쁘시면 여기까지만 — 3줄 요약</figcaption>
+          </figure>
+
+          <h2>1) “의자 하나쯤 내가 척척 고치지!” — 그런데 부품 이름이 뭐지?</h2>
+          <p>
+            공구부터 들면 대개 나사산이 망가지거나 고장이 커지기 쉬워요.
+            의자 다리가 흔들리거나 서랍이 뻑뻑할 때 먼저 할 일은 “어디가 어떻게 고장 났는지”를 내 말로 설명할 수 있게 되는 거예요.
+            그런데 부품 이름을 모르면 설명 자체가 막혀요. 이때 AI를 ‘먼저 물어보는 창구’로 쓰면 됩니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/ep9-home-repair-4panel-text.png" width="1152" height="1440" alt="4컷 만화. 1컷: 왼쪽에서 하마 아빠가 드라이버를 들고 '의자 하나쯤 내가 척척 고치지!'라고 말하지만 오른쪽의 같은 아빠는 머리를 긁적이며 '부품 이름이 뭐지…?'라고 묻는다. 2컷: 엄마가 스마트폰을 가리키며 '사진 찍어서 AI한테 먼저 물어봐!'라고 말하고 하마 아빠가 '사진으로 물어보면 되네!'라고 한다. 3컷: 하마 아빠가 서랍 레일을 휴대폰으로 찍고, 김양봇이 '부품 이름부터 물어보세요!'라고 말하자 하마 아빠가 '이름을 아니까 쉽네!'라고 한다. 4컷: 엄마가 '서랍이 스르륵 열리네!'라고 기뻐하고 김양봇이 '정리: 사진 → 이름 → 질문!'이라고 맺는다." loading="lazy">
+            <figcaption>9화 4컷 만화 — 삐걱 의자·뻑뻑한 서랍, 초보 아빠가 AI에게 먼저 물어보는 법 (가상 사례)</figcaption>
+          </figure>
+
+          <p>
+            이번 4컷 만화 9화는 ‘척척 고치는 아빠인 척’과 ‘부품 이름도 모르는 실제 나’를 한 컷 안에 나눠 담았습니다.
+            하마 아빠는 “의자 하나쯤 내가 척척 고치지!” 하고 드라이버를 들었다가, 곧바로 “부품 이름이 뭐지…?” 하고 멈춰요.
+            그리고 엄마가 먼저 꺼낸 말은 “사진 찍어서 AI한테 먼저 물어봐!”였습니다.
+          </p>
+
+          <h2>2) ① 사진 한 장 — 고장 부위를 가까이 찍어요</h2>
+          <p>
+            휴대폰으로 고장 난 부위를 가까이서 찍어요.
+            전체 모습 한 장, 부품이 맞물리는 부분 한 장 — 두 장이면 충분해요.
+            저는 3D 아티스트로 일하면서 부품의 모양과 결합 구조를 보는 습관이 있습니다.
+            3D 모델도 어느 면이 어디에 맞물리는지 먼저 보듯, 집 안 부품도 ‘모양·결합 구조’가 보이게 찍어 주면 AI가 이름을 더 정확하게 짚어 줘요.
+            사진에 아이 얼굴·이름표·주소처럼 개인정보가 보이지 않게 찍어요.
+          </p>
+
+          <h2>3) ② 부품 이름부터 물어요 — 나사인지 못인지 구분부터</h2>
+          <p>
+            사진과 함께 “이 부품이 뭔지, 무슨 역할인지” 물어보세요.
+            (가상 예시) 서랍이 뻑뻑할 때 금속 레일을 찍어 보여 주고 이름을 물으면 ‘레일’, ‘가이드’처럼 이름과 역할을 짚어 줘요.
+            이름을 알면 검색도, 필요한 것도 훨씬 정확해집니다.
+          </p>
+
+          <h2>4) ③ 할 일 3줄과 ‘하지 말 것’ 받기 — 무리한 힘·접착제·교체 전 확인</h2>
+          <p>
+            부품 이름을 알았으면 증상과 가진 공구를 알려 주고, “1분 안에 해 볼 일부터 순서대로 3가지”만 받아요.
+            같이 “하지 말 것”도 받아 두세요.
+            무리한 힘을 주면 망가지는 부분, 접착제를 쓰면 나중에 분해가 어려운 부분,
+            전기·가스·수도처럼 직접 만지면 위험한 곳은 전문가에게 맡겨야 한다고 표시하게 하면 됩니다.
+          </p>
+
+          <h2>5) ‘척척 고치는 아빠인 척’ vs ‘오늘의 나’ 대조표</h2>
+          <p>아래 표는 가상 예시를 바탕으로 한 정리입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">척척 고치는 아빠인 척</th>
+                  <th scope="col">오늘의 나 (초보 아빠)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>먼저 하는 일</strong></td>
+                  <td>공구부터 든다</td>
+                  <td>고장 부위부터 사진으로 찍는다</td>
+                </tr>
+                <tr>
+                  <td><strong>묻는 말</strong></td>
+                  <td>“이거 그냥 조이면 되지?”</td>
+                  <td>“이 부품 이름이 뭐야?”</td>
+                </tr>
+                <tr>
+                  <td><strong>아는 것</strong></td>
+                  <td>뭐든 고칠 수 있다는 자신감</td>
+                  <td>증상과 가진 공구</td>
+                </tr>
+                <tr>
+                  <td><strong>결과 (가상)</strong></td>
+                  <td>나사산이 망가지고 고장이 커짐</td>
+                  <td>이름 확인 → 할 일 3줄 → 안전하게 하나 고침</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>4그룹별로 오늘 AI에게 먼저 물어볼 것을 옮겨 보면 이렇게 됩니다. (가상 예시입니다.)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">대상</th>
+                  <th scope="col">흔한 고장·고민 (예시)</th>
+                  <th scope="col">AI에게 먼저 물어볼 것 (예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>초등 부모</strong></td>
+                  <td>삐걱대는 의자·뻑뻑한 서랍</td>
+                  <td>“이 부품 이름이 뭐야? 아이가 다칠 만한 곳은?”</td>
+                </tr>
+                <tr>
+                  <td><strong>선생님·강사</strong></td>
+                  <td>교실 의자·책상 흔들림</td>
+                  <td>“관리실에 말하기 전에 정리할 것 3가지”</td>
+                </tr>
+                <tr>
+                  <td><strong>AI 서툰 어른</strong></td>
+                  <td>문 손잡이·경첩 소리</td>
+                  <td>“사진 한 장으로 부품 이름과 임시 조치”</td>
+                </tr>
+                <tr>
+                  <td><strong>조부모</strong></td>
+                  <td>욕실 문턱·미끄러운 바닥</td>
+                  <td>“직접 하기 전에 확인할 것과 맡겨야 할 일”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            (전) “공구부터 들고 의자를 뒤집었다가 나사산이 망가짐. (가상)”<br>
+            (후) “사진 한 장 → 부품 이름 → 할 일 3줄과 하지 말 것 확인 후 시작.”
+          </p>
+
+          <h2>6) 복사해서 바로 쓰는 프롬프트 3종</h2>
+          <p>대괄호 [ ] 안만 내 상황으로 바꿔 넣으세요. 없는 경험·수치·효과는 만들지 않기.</p>
+
+          <figure class="figure">
+            <img src="../assets/ep9-prompt.png" width="800" height="1452" alt="복사용 프롬프트 카드. 복사용 1 — 부품 이름 알아내기. 복사용 2 — 증상과 가진 공구로 3줄 해결 순서. 복사용 3 — 하기 전 30초 안전 점검." loading="lazy">
+            <figcaption>복사용 프롬프트 카드 — 대괄호 [ ] 안만 바꿔 넣으세요</figcaption>
+          </figure>
+
+          <h3>복사용 1 — 부품 이름 알아내기</h3>
+          <div class="prompt">
+            <span class="label">부품 이름 알아내기</span>너는 집 안 작은 수리·정리를 처음 해 보는 초보를 돕는 도우미야.
+사진을 보고 고장 난 부위가 무엇인지 알려 줘: [사진 첨부 또는 부품 설명]
+① 눈에 보이는 부품 이름과 역할을 쉬운 말로 3줄 이내로 적어 줘
+② 비슷한 이름의 부품이 있으면 어떻게 다른지 한 줄로 알려 줘
+③ 혼자 해도 되는 일인지, 전문가에게 맡겨야 하는지 알려 줘
+④ 사진에서 잘 안 보이는 부분은 짐작하지 말고, 무엇을 더 찍어야 할지 알려 줘</div>
+
+          <h3>복사용 2 — 증상과 가진 공구로 3줄 해결 순서</h3>
+          <div class="prompt">
+            <span class="label">3줄 해결 순서</span>너는 집 안 작은 수리·정리 초보를 돕는 도우미야.
+증상: [예) 서랍이 뻑뻑해요 / 의자가 삐걱거려요]
+가진 공구·재료: [예) 십자드라이버, 윤활유 없음]
+① 1분 안에 해 볼 일부터 순서대로 3가지만 알려 줘
+② 무리한 힘을 주면 망가지는 부분을 알려 줘
+③ 사야 할 것이 있으면 '이름 + 용도'만 적고 [가격 확인 필요]로 남겨 줘
+④ 전기·가스·수도처럼 만지면 위험한 곳은 '전문가'라고 분명히 적어 줘</div>
+
+          <h3>복사용 3 — 하기 전 30초 안전 점검</h3>
+          <div class="prompt">
+            <span class="label">30초 안전 점검</span>아래는 내가 집 안 작은 수리를 하려고 정리한 내용이야.
+[내가 하려는 일 붙여넣기]
+① 전원·수도·가스를 잠가야 하는 작업인지 알려 줘
+② 아이·반려동물이 다칠 수 있는 부분이 있으면 표시해 줘
+③ 보증·임대·관리실에 먼저 물어야 할 일인지 알려 줘
+④ 확실하지 않은 부분은 짐작하지 말고 [확인 필요]로 남겨 줘</div>
+
+          <h2>7) 수리 전 30초 점검 — 이 4가지만 보세요</h2>
+          <figure class="figure">
+            <img src="../assets/ep9-checklist.png" width="800" height="580" alt="수리 전 30초 점검 체크리스트 카드. 부품 사진을 가까이 찍었나요? 부품 이름·증상·가진 공구를 알려 줬나요? 전기·가스·수도는 전문가에게 맡기나요? 관리실·보증서에 먼저 물어봤나요?" loading="lazy">
+            <figcaption>수리 전 30초 점검 카드</figcaption>
+          </figure>
+          <ul class="checklist">
+            <li>부품 사진을 가까이 찍었나요?</li>
+            <li>부품 이름·증상·가진 공구를 알려 줬나요?</li>
+            <li>전기·가스·수도는 전문가에게 맡기나요?</li>
+            <li>관리실·보증서에 먼저 물어봤나요?</li>
+          </ul>
+
+          <h2>8) 3D 아티스트가 부품 ‘모양·결합 구조’부터 찍는 이유</h2>
+          <p>
+            저는 3D 아티스트로 일하면서 AI(Meshy)로 만든 3D 에셋을 직접 다듬어 미리캔버스·어도비 스톡·itch.io 같은 플랫폼에 올리고 있습니다.
+            3D 모델을 다듬을 때도 부품의 모양과 어디가 맞물리는지부터 보게 되는데, 그 습관이 집 안 수리에서도 그대로 통했습니다.
+            사진으로 모양과 결합 구조를 보여 주고, 부품 이름부터 묻고, 할 일 3줄만 받으면 — 공구부터 드는 것보다 훨씬 덜 망가뜨립니다.
+          </p>
+
+          <h2>9) 꼭 지켜 주세요 — 세 가지</h2>
+          <ul class="checklist">
+            <li>첫 두 줄에 오늘 할 말을 먼저 쓰기 (돌려 말하지 않기)</li>
+            <li>내가 직접 본 것만 쓰고, 없는 경험·수치·효과는 만들지 않기 — 모르는 건 [확인 필요]로 비워 두기</li>
+            <li>전기·가스·수도처럼 위험한 곳은 직접 만지지 말고 전문가·관리실에 먼저 묻기</li>
+          </ul>
+
+          <h2>10) 오늘 바로 해 볼 한 가지</h2>
+          <p>
+            삐걱거리는 의자나 뻑뻑한 서랍 중 하나를 정해, 고장 부위를 가까이 찍은 사진 한 장을 AI에게 보여 주고
+            위 복사용 1번 프롬프트로 “이 부품 이름이 뭐야?” 하고 물어보세요. 이름을 알면 다음 할 일이 금방 좁혀집니다.
+          </p>
+          <div class="note">
+            <strong>하마 아빠의 한 줄</strong>
+            “공구부터 들지 말고, 사진 한 장으로 이름부터 물어보자!”
+          </div>
+          <p>
+            <strong>댓글로 알려 주세요</strong> — 우리 집에서 가장 고치고 싶은 곳, 어디인가요? 삐걱 의자 vs 뻑뻑한 서랍 중 하나만 적어 주세요!
+          </p>
+          <p>
+            다음 10화는 ‘초등 아이 숙제, AI로 도와줘도 될까? 엄마 vs 아빠 의견 한 줄 정리’입니다. 기대해 주세요.
+          </p>
+
+          <h2>11) 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>부품 이름을 물어본 다음에는 뭘 물어야 하나요?</summary>
+              <p>부품 이름을 알았으면 증상과 가진 공구를 알려 주고 “1분 안에 해 볼 일부터 순서대로 3가지”만 받아 보세요. 같이 “하지 말 것”도 받아 두면 고장을 키우지 않습니다.</p>
+            </details>
+            <details>
+              <summary>전기·수도·가스 쪽도 AI에게 물어봐도 되나요?</summary>
+              <p>물어보는 것까지는 괜찮아요. 다만 직접 만지는 일은 위험하니 AI에게도 ‘전문가에게 맡겨야 하는지’ 꼭 확인하고, 전원·수도·가스는 관리실이나 전문가에게 먼저 물어보세요.</p>
+            </details>
+            <details>
+              <summary>사진에 아이 얼굴이 찍혔다면요?</summary>
+              <p>사진에 아이 얼굴·이름표·주소처럼 개인정보가 보이지 않게 찍어요. 아이가 없는 곳만 고장 부위 가까이 다시 찍으면 됩니다.</p>
+            </details>
+          </div>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="08-publish-3places.html">작은 파일 1장, 어디에 올려야 보일까? 초보가 오늘 공개하는 3곳 →</a>
+          </div>
+
+          <div class="related-links">
+            <p>다른 채널에서도 만날 수 있어요</p>
+            <ul>
+              <li>📸 인스타그램 <a href="https://www.instagram.com/p/DhJsjmFhdS6/" rel="noopener">4컷 만화 9화 보기 (@eunyu.notes)</a></li>
+              <li>🧵 스레드 <a href="https://www.threads.com/@eunyu.notes/post/DhJs6mAiIO-" rel="noopener">4컷 만화 9화 보기 (@eunyu.notes)</a></li>
+              <li>📗 네이버 블로그 <a href="https://blog.naver.com/hama2026-/224523878904" rel="noopener">9화 원문 보기 (blog.naver.com/hama2026-)</a></li>
+            </ul>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구의 도움을 받아 작성·정리했습니다. 등장하는 인물과 대화, 예시와 전·후 내용은 설명을 위한 가상의 내용이며, 이 글은 특정 논문·통계를 인용하지 않았습니다. 도움이 됐다면 문의·정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지 (4컷 만화) | 하마의 AI 실전 노트</title>
+  <meta name="description" content="학부모 단톡방에 공지를 보내기 1분 전, AI에게 4줄만 점검받아 보세요 — ① 날짜·요일 ② 대상·장소·시간 ③ 준비물·마감일 ④ 말투·오해 소지. 선생님·총무 부모가 바로 쓰는 복사용 프롬프트 3종과 30초 점검표를 정리했습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/13-parent-notice-check.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지">
+  <meta property="og:description" content="보내기 1분 전, 날짜·요일·대상·준비물·말투를 AI로 4줄 점검 — 단톡방 공지 실수를 줄이는 복사용 프롬프트 3종을 정리했습니다.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/13-parent-notice-check.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/ep13-parent-notice-check-4panel-text.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지">
+  <meta name="twitter:description" content="날짜·요일 → 대상·장소 → 준비물·마감일 → 말투까지 — 보내기 1분 전 4줄 AI 점검 루틴">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/ep13-parent-notice-check-4panel-text.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지",
+    "description": "학부모 단톡방에 공지를 보내기 1분 전, AI에게 4줄만 점검받아 보세요 — ① 날짜·요일 ② 대상·장소·시간 ③ 준비물·마감일 ④ 말투·오해 소지. 선생님·총무 부모가 바로 쓰는 복사용 프롬프트 3종과 30초 점검표를 정리했습니다.",
+    "image": "https://roshalde1567.github.io/assets/ep13-parent-notice-check-4panel-text.png",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/13-parent-notice-check.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "학부모 단톡방 공지 보내기 1분 전, AI 점검 4가지", "item": "https://roshalde1567.github.io/posts/13-parent-notice-check.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "학부모 단톡방 공지, AI로 무엇부터 점검하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "보내기 1분 전에 4줄만 보세요 — ① 날짜·요일이 서로 맞는지 ② 대상(학년·반)·장소·시간 ③ 준비물·마감일 ④ 말투·오해 소지. 복사용 1번 프롬프트 하나로 네 가지를 한 번에 점검할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "공지문에 아이 이름·학교·반을 넣어도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아이·학부모 이름, 학교·반·연락처 같은 개인정보는 지우고 붙여 넣으세요. 꼭 필요한 정보(날짜·준비물·대상 학년)만 남기고, 원문에 없는 내용은 [확인 필요]로 남기게 하면 지어낸 정보도 걸러낼 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI가 확인해 준 날짜·요일은 그대로 믿어도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI는 한 번 더 계산해 주는 검산 도우미로만 쓰세요. 마지막에는 달력과 원문을 직접 확인하고, 확실하지 않은 날짜·시간은 [확인 필요]로 남겨 두는 게 안전합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI가 다듬은 말투로 그대로 보내도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "말투만 다정하게 다듬고, 날짜·준비물·숫자는 원문 그대로 두게 하세요. 최종 발송 버튼은 직접 누르면서 학부모에게 꼭 필요한 내용이 빠지지 않았는지 한 번 더 읽어 보면 됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>학부모 소통·AI</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">학부모 소통·AI</span>
+            <time datetime="2026-12-22">2026. 12. 22.</time>
+            <span>읽는 시간 약 9분</span>
+          </div>
+          <h1>학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지</h1>
+          <p class="lead">
+            학부모 단톡방에 공지를 쓰다가 보내기 직전, 날짜나 준비물이 틀린 걸 발견한 적 있으신가요?
+            선생님·총무 엄마·반장 부모 모두 같은 실수를 할 수 있어요.
+            <strong>보내기 1분 전</strong>, AI에게 4줄만 점검받으면
+            <strong>날짜·요일·대상·준비물·말투</strong> 실수를 미리 걸러낼 수 있어요.<br>
+            학부모·선생님도 그대로 따라 하는 13화 4컷 만화와 복사용 프롬프트 3종을 정리했습니다.
+            <br><small>※ 이 글과 만화의 대화·예시는 설명을 위한 가상의 예시이며, 실제 경험·수치·효과를 보장하지 않습니다. 가족을 특정할 수 있는 정보(이름·학교·지역 등)는 담지 않았습니다.</small>
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+          <figure class="figure">
+            <img src="../assets/ep13-cover.png" width="800" height="500" alt="하마와 김양봇 13화 커버 카드. 학부모 단톡방 공지, 보내기 1분 전 AI 점검 — 선생님·총무 부모가 발송 직전 거르는 4줄 점검">
+            <figcaption>13화 커버 — 학부모 단톡방 공지, 보내기 1분 전 AI 점검</figcaption>
+          </figure>
+
+          <p>
+            학부모 단톡방에 공지를 쓰다가 보내기 직전, 날짜나 준비물이 틀린 걸 발견한 적 있으신가요?
+            선생님·총무 엄마·반장 부모 모두 같은 실수를 할 수 있어요.
+            보내기 1분 전, AI에게 4줄만 점검받으면 날짜·요일·대상·준비물·말투 실수를 미리 걸러낼 수 있어요.
+            (이 글의 예시는 설명을 위한 가상의 예시입니다.)
+          </p>
+
+          <p><strong>보내기 1분 전 4줄 점검표</strong> (가상 예시입니다.)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">순서</th>
+                  <th scope="col">무엇을 보나</th>
+                  <th scope="col">AI에게 이렇게 물어보세요 (예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>①</strong></td>
+                  <td>날짜·요일</td>
+                  <td>“공지문에 적힌 날짜와 요일이 서로 맞는지 확인해 줘. 확실하지 않으면 [확인 필요]로.”</td>
+                </tr>
+                <tr>
+                  <td><strong>②</strong></td>
+                  <td>대상·장소</td>
+                  <td>“이 공지가 누구에게 가는지(학년·반)와 장소·시간을 한 줄로 뽑아 줘.”</td>
+                </tr>
+                <tr>
+                  <td><strong>③</strong></td>
+                  <td>준비물·마감</td>
+                  <td>“꼭 챙길 준비물과 신청 마감일만 체크리스트 5개로 뽑아 줘.”</td>
+                </tr>
+                <tr>
+                  <td><strong>④</strong></td>
+                  <td>말투·오해</td>
+                  <td>“학부모가 오해할 표현을 찾아 다정한 말로 고쳐 줘. 없는 내용은 지어내지 마.”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure">
+            <img src="../assets/ep13-summary.png" width="800" height="564" alt="3줄 요약 카드. 1. 보내기 1분 전, 날짜·요일부터 AI로 맞춰 봐요! 2. 대상·준비물·말투까지 4줄이면 실수가 줄어요. 3. 발송 버튼은 내가 직접 — AI는 점검만 해요!" loading="lazy">
+            <figcaption>바쁘시면 여기까지만 — 3줄 요약</figcaption>
+          </figure>
+
+          <h2>1) 왜 ‘보내기 1분 전’이 제일 위험할까</h2>
+          <p>
+            단톡방 공지는 한 번 보내면 이미 학부모님들 알림이 다 울린 뒤라, 고치려면 정정 메시지를 또 보내야 해요.
+            밤에 급하게 쓰거나, 다른 반 공지를 복사해 고치다가 반 이름을 안 바꾸는 실수가 흔하죠.
+            저는 3D 아티스트로 일하면서 3D 모델을 최종 내보내기(export) 하기 전에 실루엣과 오류를 한 번 더 봐요.
+            단톡방 공지도 똑같아요. 발송 버튼을 누르기 전 1분, 전체를 한 번 훑어보는 거예요.
+          </p>
+
+          <h2>2) ① 날짜·요일 점검 — ‘12월 24일(목)’이 정말 목요일인지</h2>
+          <p>
+            급하게 쓰다 보면 날짜와 요일이 어긋나기 쉬워요.
+            공지 초안을 AI에게 붙여 넣고 “적힌 날짜와 요일이 서로 맞는지 확인해 줘”라고 물어보세요.
+            (가상 예시) “12월 24일(목) 오전 10시”라고 적었다면, AI가 요일을 다시 계산해 주고 서로 다르면 ‘불일치’라고 표시해 줘요.
+            AI가 맞다고 해도 마지막에는 달력과 원문을 직접 확인하고, 확실하지 않은 날짜·시간은 [확인 필요]로 남겨 둬요.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/ep13-parent-notice-check-4panel-text.png" width="1152" height="1440" alt="4컷 만화. 1컷: POV로 본 하마 아빠의 손이 스마트폰 단톡방 화면 위에서 보내기 버튼을 누르려다 멈춰 있고, 옆에서 김양봇이 '잠깐! AI 점검부터!'라고 말한다. 2컷: POV로 본 스마트폰 화면과 날짜·시계·사람·가방 4칸 점검표를 가리키며 김양봇이 '4줄만 보면 돼요!'라고 말한다. 3컷: 총무 엄마가 '학부모도 보내기 전 점검!', 선생님이 '선생님도 같은 실수 할 뻔!'이라고 말하며 하마 아빠와 셋 다 스마트폰을 들고 웃는다. 4컷: POV로 본 엄지가 체크 표시가 빛나는 스마트폰을 누르고 김양봇이 '정리: 보내기 1분 전, 4줄 점검!'이라고 맺어 주는 이야기" loading="lazy">
+            <figcaption>13화 4컷 만화 — 학부모 단톡방 공지 보내기 1분 전, AI 점검 4가지 (가상 예시)</figcaption>
+          </figure>
+
+          <p>
+            이번 4컷 만화 13화는 학부모 단톡방에 공지를 올리기 직전의 1분을 POV 시점으로 담았습니다.
+            스마트폰을 쥔 하마 아빠가 보내기 버튼을 누르려는 순간 김양봇이 “잠깐! AI 점검부터!”라고 말하고,
+            날짜·시계·사람·가방 4칸 점검표를 가리키며 “4줄만 보면 돼요!”라고 알려 줍니다.
+            총무 엄마가 “학부모도 보내기 전 점검!”, 선생님이 “선생님도 같은 실수 할 뻔!”이라고 말하고,
+            마지막에는 엄지로 보내기 버튼을 누르며 “휴, 실수 없이 발송!”, 김양봇이 “정리: 보내기 1분 전, 4줄 점검!”이라고 맺어 줍니다.
+          </p>
+
+          <h2>3) ② 대상·장소·시간 점검 — 누구에게 가는 공지인지</h2>
+          <p>
+            다른 반 공지를 복사해 오면 ‘3학년 2반’이 그대로 남아 있는 실수가 생겨요.
+            “이 공지가 누구에게 가는지(학년·반)와 장소·시간을 한 줄로 뽑아 줘”라고 물어보면 빠진 칸이 바로 보여요.
+            학부모가 “우리 반 맞나요?”라고 다시 묻게 되는 일을 줄일 수 있어요.
+          </p>
+
+          <h2>4) ③ 준비물·마감일 점검 — 체크리스트 5개 이하</h2>
+          <p>
+            준비물이 길게 늘어서 있으면 학부모도 아이도 놓치기 쉬워요.
+            “꼭 챙길 준비물과 신청 마감일만 체크리스트 5개로 뽑아 줘”라고 부탁해 보세요.
+            ‘내가 할 일’과 ‘아이가 할 일’로 나눠 받으면 더 보기 좋아요.
+            (가상 예시) ‘준비물: 색종이·가위·풀 / 내가 할 일: 참가 신청서 제출 / 아이가 할 일: 가방에 넣기’처럼요.
+          </p>
+          <p>
+            <strong>학부모 단톡방 공지, 보내다 실수해 본 적 있으신가요? ‘날짜·요일 실수 vs 오타·말투’ 하나만 댓글로 남겨 주세요!</strong>
+          </p>
+
+          <h2>5) ④ 말투·오해 소지 점검 — ‘반드시’를 다정한 말로</h2>
+          <p>
+            바빠서 급하게 쓰면 “반드시”, “절대”, “늦으면 안 됩니다”처럼 단정적인 표현이 늘어나요.
+            그럴 때는 “학부모가 오해할 표현을 찾아 다정한 말로 고쳐 줘”라고 부탁해 보세요.
+            대신 “원문의 날짜·준비물·숫자는 바꾸지 말고, 없는 내용은 추가하지 마”라고 꼭 덧붙여요.
+            말투는 부드럽게, 내용은 원문 그대로가 포인트예요.
+          </p>
+
+          <h2>6) 같은 공지, AI 점검 전 vs 후</h2>
+          <p>아래 표는 가상 예시를 바탕으로 한 정리입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">전 (그대로 보냄)</th>
+                  <th scope="col">후 (AI 4줄 점검)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>날짜·요일</strong></td>
+                  <td>날짜와 요일이 서로 다름</td>
+                  <td>AI가 ‘불일치’ 표시 → 달력으로 확인 후 수정</td>
+                </tr>
+                <tr>
+                  <td><strong>대상·장소</strong></td>
+                  <td>다른 반 이름이 그대로 남음</td>
+                  <td>대상(학년·반)·장소·시간을 한 줄로 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>준비물</strong></td>
+                  <td>빠진 준비물을 뒤늦게 발견</td>
+                  <td>체크리스트 5개로 뽑아 누락 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>말투</strong></td>
+                  <td>“반드시·절대”로 딱딱함</td>
+                  <td>다정한 말로 다듬고 원문 수치는 유지</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>7) 4그룹별 4줄 점검 예시</h2>
+          <p>같은 4줄 점검도 누가 쓰느냐에 따라 이렇게 바뀝니다. (가상 예시입니다.)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">대상</th>
+                  <th scope="col">언제 쓰나 (예시)</th>
+                  <th scope="col">AI에게 이렇게 물어보세요 (예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>초등 부모(총무·반장)</strong></td>
+                  <td>반 공지·준비물 안내를 보내기 직전</td>
+                  <td>“이 공지에서 날짜·요일·준비물만 4줄로 점검해 줘”</td>
+                </tr>
+                <tr>
+                  <td><strong>선생님·강사</strong></td>
+                  <td>가정통신문·수업 공지를 보내기 전</td>
+                  <td>“학부모가 오해할 표현을 찾아 다정한 말로 고쳐 줘”</td>
+                </tr>
+                <tr>
+                  <td><strong>AI 서툰 어른</strong></td>
+                  <td>단톡방 공지 쓰는 게 아직 어색할 때</td>
+                  <td>“내가 쓴 공지에서 빠진 항목만 알려 줘”</td>
+                </tr>
+                <tr>
+                  <td><strong>조부모</strong></td>
+                  <td>손주 학부모방 공지를 대신 확인할 때</td>
+                  <td>“이 안내문에서 꼭 챙길 것만 5개로 뽑아 줘”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>8) 복사해서 바로 쓰는 프롬프트 3종</h2>
+          <p>대괄호 [ ] 안만 내 상황으로 바꿔 넣으세요. 없는 경험·수치·효과는 만들지 않기.</p>
+
+          <figure class="figure">
+            <img src="../assets/ep13-prompt.png" width="800" height="1218" alt="복사용 프롬프트 카드. 복사용 1 — 단톡방 공지 4줄 점검 (한 번에). 복사용 2 — 날짜·요일·대상 맞춰 보기. 복사용 3 — 학부모 마음에 닿는 말투로." loading="lazy">
+            <figcaption>복사용 프롬프트 카드 — 대괄호 [ ] 안만 바꿔 넣으세요</figcaption>
+          </figure>
+
+          <h3>복사용 1 — 단톡방 공지 4줄 점검 (한 번에)</h3>
+          <div class="prompt">
+            <span class="label">단톡방 공지 4줄 점검 (한 번에)</span>너는 학부모·선생님 단톡방 공지 점검 도우미야.
+[공지 초안 붙여넣기]
+① 날짜·요일이 서로 맞는지 확인해 줘
+② 대상(학년·반)과 장소·시간이 빠지지 않았는지 뽑아 줘
+③ 꼭 챙길 준비물과 마감일만 체크리스트 5개로 정리해 줘
+④ 학부모가 오해할 표현을 찾아 다정한 말로 고쳐 줘
+원문에 없는 내용은 지어내지 말고 [확인 필요]로 남겨 줘</div>
+
+          <h3>복사용 2 — 날짜·요일·대상 맞춰 보기</h3>
+          <div class="prompt">
+            <span class="label">날짜·요일·대상 맞춰 보기</span>너는 공지문의 날짜·요일을 검산하는 도우미야.
+공지문: [공지 초안 붙여넣기]
+① 적힌 날짜가 무슨 요일인지 하나씩 표로 맞춰 줘
+② 날짜와 요일이 서로 다르면 '불일치'라고 표시해 줘
+③ 대상(학년·반·누구에게)과 장소·시간을 한 줄로 뽑아 줘
+확실하지 않은 날짜·시간은 [확인 필요]로 남겨 줘</div>
+
+          <h3>복사용 3 — 학부모 마음에 닿는 말투로</h3>
+          <div class="prompt">
+            <span class="label">학부모 마음에 닿는 말투로</span>너는 초등 학부모에게 공지를 다듬는 담임 선생님이야.
+공지 초안: [공지 초안 붙여넣기]
+① '반드시·절대·꼭' 같은 단정 표현을 다정한 말로 바꿔 줘
+② 학부모가 놓치기 쉬운 부분은 한 줄 강조로 붙여 줘
+③ 원문의 날짜·준비물·숫자는 바꾸지 마
+④ 없는 내용은 추가하지 말고 [확인 필요]로 남겨 줘</div>
+
+          <h2>9) 보내기 1분 전 30초 점검 — 이 5가지만 보세요</h2>
+          <figure class="figure">
+            <img src="../assets/ep13-checklist.png" width="800" height="670" alt="보내기 1분 전 30초 점검 체크리스트 카드. 날짜·요일이 서로 맞나요? 대상(학년·반)과 장소·시간이 적혀 있나요? 준비물·마감일을 원문과 맞춰 봤나요? 말투가 학부모에게 다정한가요? 아이·학부모 이름은 지웠나요?" loading="lazy">
+            <figcaption>보내기 1분 전 30초 점검 카드</figcaption>
+          </figure>
+          <ul class="checklist">
+            <li>날짜·요일이 서로 맞나요?</li>
+            <li>대상(학년·반)과 장소·시간이 적혀 있나요?</li>
+            <li>준비물·마감일을 원문과 맞춰 봤나요?</li>
+            <li>말투가 학부모에게 다정한가요?</li>
+            <li>아이·학부모 이름은 지웠나요?</li>
+          </ul>
+
+          <h2>10) 3D 아티스트가 AI 결과물을 한 번 더 보는 이유</h2>
+          <p>
+            저는 3D 아티스트로 일하면서 AI(Meshy)로 만든 3D 에셋을 직접 다듬어 미리캔버스·어도비 스톡·itch.io 같은 플랫폼에 올리고 있습니다.
+            3D 모델도 최종 내보내기 전에 실루엣과 오류를 한 번 더 보고 올리듯,
+            단톡방 공지도 발송 버튼 누르기 전 1분만 AI와 점검하고, 발송은 직접 누르면 됩니다.
+          </p>
+
+          <h2>11) 꼭 지켜 주세요 — 세 가지</h2>
+          <ul class="checklist">
+            <li>첫 두 줄에 오늘 할 말을 먼저 쓰기 (돌려 말하지 않기)</li>
+            <li>내가 직접 본 것만 쓰고, 없는 경험·수치·효과는 만들지 않기 — 모르는 건 [확인 필요]로 비워 두기</li>
+            <li>아이·학부모 이름·학교·반·연락처 같은 개인정보는 지우고 붙여넣기</li>
+          </ul>
+
+          <h2>12) 오늘 바로 해 볼 한 가지</h2>
+          <p>
+            다음에 단톡방 공지를 보낼 일이 있으면, 발송 버튼을 누르기 1분 전에 위 복사용 프롬프트 1번만 붙여 넣어 보세요.
+            딱 한 번만 점검해도 눈에 안 들어왔던 실수가 보여요.
+          </p>
+          <div class="note">
+            <strong>하마 아빠의 한 줄</strong>
+            “발송 1분 전, 날짜·요일부터 AI 점검!”
+          </div>
+          <p>
+            <strong>댓글로 알려 주세요</strong> — 학부모 단톡방 공지, 보내다 실수해 본 적 있으신가요? ‘날짜·요일 실수 vs 오타·말투’ 하나만 댓글로 남겨 주세요!
+          </p>
+          <p>
+            필요할 때 다시 보기 좋게 저장(스크랩)해 두세요.
+          </p>
+          <p>
+            다음 14화는 ‘아빠의 생활 일기: 녹색어머니·준비물 전쟁에 AI 써 본 날’입니다. 기대해 주세요.
+          </p>
+
+          <h2>13) 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>학부모 단톡방 공지, AI로 무엇부터 점검하나요?</summary>
+              <p>보내기 1분 전에 4줄만 보세요 — ① 날짜·요일이 서로 맞는지 ② 대상(학년·반)·장소·시간 ③ 준비물·마감일 ④ 말투·오해 소지. 복사용 1번 프롬프트 하나로 네 가지를 한 번에 점검할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>공지문에 아이 이름·학교·반을 넣어도 되나요?</summary>
+              <p>아이·학부모 이름, 학교·반·연락처 같은 개인정보는 지우고 붙여 넣으세요. 꼭 필요한 정보(날짜·준비물·대상 학년)만 남기고, 원문에 없는 내용은 [확인 필요]로 남기게 하면 지어낸 정보도 걸러낼 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>AI가 확인해 준 날짜·요일은 그대로 믿어도 되나요?</summary>
+              <p>AI는 한 번 더 계산해 주는 검산 도우미로만 쓰세요. 마지막에는 달력과 원문을 직접 확인하고, 확실하지 않은 날짜·시간은 [확인 필요]로 남겨 두는 게 안전합니다.</p>
+            </details>
+            <details>
+              <summary>AI가 다듬은 말투로 그대로 보내도 되나요?</summary>
+              <p>말투만 다정하게 다듬고, 날짜·준비물·숫자는 원문 그대로 두게 하세요. 최종 발송 버튼은 직접 누르면서 학부모에게 꼭 필요한 내용이 빠지지 않았는지 한 번 더 읽어 보면 됩니다.</p>
+            </details>
+          </div>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="12-dad-ai-4tips.html">초등 아빠 되고 깨달은 AI 활용법 4가지, 왕초보 부모 실전 루틴 →</a>
+          </div>
+
+          <div class="related-links">
+            <p>다른 채널에서도 만날 수 있어요</p>
+            <ul>
+              <li>📸 인스타그램 <a href="https://www.instagram.com/p/DhO30urB3O5/" rel="noopener">4컷 만화 13화 보기 (@eunyu.notes)</a></li>
+              <li>🧵 스레드 <a href="https://www.threads.com/@eunyu.notes/post/DhO4f_AiFqv" rel="noopener">4컷 만화 13화 보기 (@eunyu.notes)</a></li>
+              <li>📗 네이버 블로그 <a href="https://blog.naver.com/hama2026-" rel="noopener">13화는 네이버 블로그에도 정리해서 올릴 예정이에요 (blog.naver.com/hama2026-)</a></li>
+            </ul>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구의 도움을 받아 작성·정리했습니다. 등장하는 인물과 대화, 예시는 설명을 위한 가상의 예시이며 실제 경험·수치·효과를 보장하지 않습니다. 이 글은 특정 논문·통계를 인용하지 않았습니다. 최근 공유된 AI 자료실(aitrend-library.pages.dev) 공개 목록을 확인한 뒤 이번 화는 학부모 단톡방 공지 발송 전 점검 루틴으로 새로 정리했습니다. 도움이 됐다면 문의·정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

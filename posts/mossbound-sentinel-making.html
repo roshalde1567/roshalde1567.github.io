@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  [최종 — 2026-12-20 루트 사이트(roshalde1567.github.io) 배포본과 동일]
+  트랙 B 제휴 릴스의 착지 페이지(본인 소유 랜딩페이지 = 제작기 글) 최종본.
+  배치: posts/mossbound-sentinel-making.html (10화 10-homework-ai-debate.html과 겹치지 않는 slug)
+  이미지: assets/mossbound-making-01-sheet.jpg · mossbound-making-02-preview.jpg
+  확정 URL: https://roshalde1567.github.io/posts/mossbound-sentinel-making.html
+  지피티 기술 검수(2026-12-20-mossbound-gpt-tech-review.md) 반영:
+    - 소품 15종 생성 1회 = 30크레딧 (릴스의 '한 번'은 주변 소품만 수식)
+    - 수호상 = 별도 기존 제작본 재사용 (생성 30 + 리메시 5 = 35크레딧)
+    - 전체 제작 누계 = 65크레딧
+  제휴 링크: https://meshy.sjv.io/c/8407154/3948820/54581 (Impact 발급 일반 추적 링크, 2026-12-19 10:08 확인분)
+       → 발행 전 Impact 화면에서 링크·캠페인 상태 재확인. 유료 광고·단축·리다이렉트 금지.
+  이 페이지에는 제휴 버튼 1개만 둔다(구매 CTA·다른 상업 링크 없음).
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시 44,000 tris 제작기 | 하마의 AI 실전 노트</title>
+  <meta name="description" content="석문 수호상 옆에 놓을 소품 15종을 원화 시트 한 장으로 Meshy Pro에 한 번에 생성(30크레딧)해 28,000 tris로 뽑고, Blender에서 15개 오브젝트로 분리해 기존 수호상(생성 30 + 리메시 5 = 35크레딧)과 합친 16메시 44,000 tris 제작기입니다. 전체 제작 누계 65크레딧. 실제 치수·트라이 수, AI가 한 일과 직접 한 일, 없는 것(충돌·LOD·리깅·발광 맵)을 그대로 적었습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/mossbound-sentinel-making.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시 44,000 tris 제작기">
+  <meta property="og:description" content="원화 시트 한 장 → 소품 15종 Meshy Pro 1회(30크레딧) 28,000 tris → Blender에서 15종 분리·바닥 피벗 → 기존 수호상(생성 30 + 리메시 5 = 35크레딧)과 합쳐 16메시 44,000 tris. 전체 제작 누계 65크레딧. 실측 표와 없는 것까지 그대로.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/mossbound-sentinel-making.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/mossbound-making-02-preview.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시 44,000 tris 제작기">
+  <meta name="twitter:description" content="원화 시트 한 장 → 소품 15종 Meshy Pro 1회(30크레딧) → Blender에서 15종 분리 → 16메시 44,000 tris. 전체 제작 누계 65크레딧. 실측값과 한계 그대로">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/mossbound-making-02-preview.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시 44,000 tris 제작기",
+    "description": "석문 수호상 옆에 놓을 소품 15종을 원화 시트 한 장으로 Meshy Pro에 한 번에 생성(30크레딧)해 28,000 tris로 뽑고, Blender에서 15개 오브젝트로 분리해 기존 수호상(생성 30 + 리메시 5 = 35크레딧)과 합친 16메시 44,000 tris 제작기입니다. 전체 제작 누계 65크레딧.",
+    "image": "https://roshalde1567.github.io/assets/mossbound-making-02-preview.jpg",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/mossbound-sentinel-making.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기", "item": "https://roshalde1567.github.io/posts/mossbound-sentinel-making.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>AI 3D 제작기</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">AI 3D 제작기</span>
+            <time datetime="2026-12-20">2026. 12. 20.</time>
+            <span>읽는 시간 약 8분</span>
+          </div>
+          <h1>Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시 44,000 tris 제작기</h1>
+          <p class="lead">
+            석문 수호상 옆에 놓을 <strong>소품 15종</strong>을 원화 시트 한 장으로 <strong>Meshy Pro에 한 번에 생성(30크레딧)</strong>해 28,000 tris로 뽑았습니다.
+            그다음 <strong>Blender에서 15개 오브젝트로 분리</strong>하고 바닥 피벗을 잡아, 별도 기존 제작본인 수호상(생성 30 + 리메시 5 = 35크레딧, Remesh 16K 재사용)과 합쳐 <strong>16메시 44,000 tris</strong>로 정리했습니다. 전체 제작 누계는 <strong>65크레딧</strong>입니다.
+            실제 치수·트라이 수, AI가 한 일과 직접 한 일, 이 모델에 없는 것까지 그대로 적었습니다.
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+
+          <!-- ▼ 5-1 상세 한국어 표기 고정 고지 — 글 최상단, 접히지 않음 -->
+          <div class="note" role="note" aria-label="광고·제휴 고지">
+            <strong>[광고·제휴] 이 콘텐츠에는 Meshy 제휴 링크가 포함되어 있습니다.</strong>
+            링크를 통해 유료 플랜을 구독하시면 구매 가격에는 영향이 없고, 저는 제휴 수수료를 받을 수 있습니다.
+            이 에셋의 구매·다운로드와 도구 유료 구독은 별개입니다.
+          </div>
+
+          <h2>결론 먼저</h2>
+          <ul class="checklist">
+            <li><strong>이 원화·이 설정에서 확인한 것:</strong> 소품 15종은 실제 입력 이미지 한 장으로 Meshy Pro 7.5(형상) + Meshy 7(PBR)에서 한 번에 생성(30크레딧)해 28,000 tris와 2K PBR 한 세트로 받았고, Blender에서 15개 오브젝트로 나눠 이름·바닥 피벗을 잡았습니다. 수호상은 별도 기존 제작본(생성 30 + 리메시 5 = 35크레딧, Remesh 16K 재사용, 16,000 tris)입니다. 합쳐 총 16메시 44,000 tris, 전체 제작 누계는 65크레딧입니다.</li>
+            <li><strong>누구에게 쓸 만한가:</strong> AI로 에셋 베이스를 빠르게 뽑고 싶은데, 그대로는 쓸 수 없다는 걸 먼저 알고 싶은 분. 분리·이름·피벗·검수까지는 결국 손이 간다는 예가 궁금한 분.</li>
+            <li><strong>이 글에서 하지 않은 것:</strong> 인게임 플레이·충돌·보행 테스트, 리깅·애니메이션, LOD, 독립 발광(emissive) 맵. Godot 4.8은 headless GLB 임포트 확인까지만 했습니다.</li>
+          </ul>
+
+          <figure class="figure">
+            <img src="../assets/mossbound-making-02-preview.jpg" width="1400" height="951" alt="이끼 낀 석문 수호상 아치와 주변 소품 15종을 회색 바닥에 배치한 완성 렌더. 아치 꼭대기 얼굴 키스톤, 가운데 8각 별 메달리온, 양쪽 주황빛 룬 밴드, 왼쪽 짧은 룬 기둥, 오른쪽 떨어진 머리와 부서진 아치, 앞쪽 계단·석판·잔해가 보인다.">
+            <figcaption>완성 배치 렌더 — 석문 수호상 1 + 주변 소품 15종(데모 배치, 수호상 높이 3.6m는 장면용 크기)</figcaption>
+          </figure>
+
+          <h2>1. 어떤 조건으로 만들었나</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">실제 값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>입력 원화</strong></td>
+                  <td>뮤즈 v2 원화 15종(2026-12-19, 1024×1024 PNG 15장)을 간격을 둔 45도 계열 시트 한 장으로 합성해 입력. 시트는 2300×1410.</td>
+                </tr>
+                <tr>
+                  <td><strong>도구·모델</strong></td>
+                  <td>Meshy Pro — 형상 Meshy 7.5 + 텍스처 Meshy 7 PBR</td>
+                </tr>
+                <tr>
+                  <td><strong>플랜·설정</strong></td>
+                  <td>Meshy Pro, 표준 텍스처 포함 이미지→3D</td>
+                </tr>
+                <tr>
+                  <td><strong>생성 횟수·크레딧(전체 누계 65크레딧)</strong></td>
+                  <td><strong>소품 15종:</strong> 실제 입력 이미지 한 장으로 Meshy에서 한 번에 생성 — <strong>1회 · 30크레딧</strong>(작업 <code>01a29220-e531-763a-a9b8-c642cc6663cd</code>, 975→945). 릴스의 “한 번”은 이 주변 소품 15종만을 가리킵니다. <strong>수호상:</strong> 별도 기존 제작본 재사용 — <strong>생성 30 + 리메시 5 = 35크레딧</strong>(작업 <code>01a291c9-0917-76c9-84d1-3dbb4a2e808f</code>, Meshy Remesh 16K). <strong>전체 제작 누계 65크레딧</strong>(소품 15종 30 + 수호상 35).</td>
+                </tr>
+                <tr>
+                  <td><strong>생성일</strong></td>
+                  <td>2026-12-20 (KST)</td>
+                </tr>
+                <tr>
+                  <td><strong>후처리</strong></td>
+                  <td>Blender 4.3 — 소품 15종만 개별 이름·바닥 피벗(ymin=0)으로 분리. 기존 UV 1채널과 2K PBR 공유 재질 유지.</td>
+                </tr>
+                <tr>
+                  <td><strong>공개 상태</strong></td>
+                  <td>이 글은 제작기이고, 완성 에셋의 판매 페이지는 별도입니다(itch.io 「Mossbound Sentinel Arch &amp; 15 Props」, $5.99 USD or more · GLB 1파일 전용 zip 24.1MB · .blend·FBX 미포함). 이 글에는 구매 버튼을 두지 않습니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure">
+            <img src="../assets/mossbound-making-01-sheet.jpg" width="1400" height="858" alt="Meshy 입력에 쓴 v2 원화 15종 45도 시트. 윗줄부터 룬 기둥, 부서진 룬 기둥, 떨어진 머리, 부서진 아치, 잔해 더미 3종, 이끼 바위 4종, 룬 메달리온 석판, 균열 석판, 두 조각으로 갈라진 석판, 계단 플랫폼 순으로 5×3 격자에 놓여 있다." loading="lazy">
+            <figcaption>Meshy에 넣은 입력 시트 — 뮤즈 v2 원화 15종(5×3, 2300×1410). 01 룬 기둥 A부터 15 계단 플랫폼까지</figcaption>
+          </figure>
+
+          <h2>2. 실측 결과</h2>
+          <p>
+            아래 값은 최종 GLB(검수용 데모 배치, 스튜디오 바닥·조명 제외)를 Blender·Godot에서 읽어 확인한 값입니다.
+            치수는 배치 스케일을 반영한 로컬 폭 × 높이 × 깊이(m)이고 회전 전 기준입니다. 수호상 3.6m는 데모 장면용 크기라 게임에서 쓸 실제 크기·충돌 설계는 별도로 정해야 합니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">오브젝트</th>
+                  <th scope="col">치수 (m, 폭×높이×깊이)</th>
+                  <th scope="col">트라이</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>00_Mossbound_Sentinel_Arch</code> (석문 수호상)</td><td>2.784 × 3.600 × 1.243</td><td>16,000</td></tr>
+                <tr><td><code>01_rune_pillar_a</code> (룬 기둥 A)</td><td>1.048 × 1.750 × 1.029</td><td>1,610</td></tr>
+                <tr><td><code>02_rune_pillar_broken</code> (부서진 룬 기둥)</td><td>0.925 × 1.120 × 0.851</td><td>2,416</td></tr>
+                <tr><td><code>03_fallen_head</code> (떨어진 머리)</td><td>1.180 × 0.798 × 1.029</td><td>2,382</td></tr>
+                <tr><td><code>04_broken_arch</code> (부서진 아치)</td><td>2.181 × 1.230 × 1.486</td><td>1,826</td></tr>
+                <tr><td><code>05_rubble_a</code> (잔해 A)</td><td>0.980 × 0.402 × 0.699</td><td>5,328</td></tr>
+                <tr><td><code>06_rubble_b</code> (잔해 B)</td><td>0.830 × 0.279 × 0.464</td><td>2,996</td></tr>
+                <tr><td><code>07_rubble_c</code> (잔해 C)</td><td>0.820 × 0.313 × 0.530</td><td>2,978</td></tr>
+                <tr><td><code>08_moss_rock_a</code> (이끼 바위 A)</td><td>0.950 × 0.509 × 0.772</td><td>1,002</td></tr>
+                <tr><td><code>09_moss_rock_b</code> (이끼 바위 B)</td><td>0.920 × 0.469 × 0.596</td><td>1,080</td></tr>
+                <tr><td><code>10_moss_rock_c</code> (이끼 바위 C)</td><td>0.830 × 0.449 × 0.610</td><td>970</td></tr>
+                <tr><td><code>11_moss_rock_d</code> (이끼 바위 D)</td><td>0.850 × 0.325 × 0.521</td><td>1,388</td></tr>
+                <tr><td><code>12_rune_slab_medallion</code> (룬 석판 메달리온)</td><td>0.810 × 0.097 × 0.704</td><td>880</td></tr>
+                <tr><td><code>13_rune_slab_cracked</code> (균열 룬 석판)</td><td>0.640 × 0.084 × 0.565</td><td>1,060</td></tr>
+                <tr><td><code>14_rune_slab_split</code> (갈라진 룬 석판 — 두 조각을 한 오브젝트로 유지)</td><td>0.690 × 0.118 × 0.645</td><td>986</td></tr>
+                <tr><td><code>15_steps_platform</code> (계단 플랫폼)</td><td>1.230 × 0.236 × 0.778</td><td>1,098</td></tr>
+                <tr><td><strong>합계 — 16메시</strong></td><td>—</td><td><strong>44,000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">값</th>
+                  <th scope="col">확인 방법</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>삼각형</td><td>44,000 (수호상 16,000 + 소품 15종 28,000)</td><td>GLB·Godot 4.8 headless 임포트에서 16 MeshInstance 합계 일치</td></tr>
+                <tr><td>파츠·오브젝트 수</td><td>16개 (모두 이름이 붙은 개별 오브젝트)</td><td>GLB 노드·메시 16, Blender 오브젝트 16</td></tr>
+                <tr><td>UV·노멀</td><td>UV 1채널, NORMAL 포함, POSITION·TEXCOORD_0 존재</td><td>GLB 구조 확인</td></tr>
+                <tr><td>재질·텍스처</td><td>재질 2개(수호상 전용 <code>Sentinel_Hero_PBR</code> + 소품 15종 공유 <code>Mossbound_Props_SHARED_PBR_2K</code>), 이미지 6장 모두 2,048×2,048 (PNG 5장 + JPEG 1장). 베이스컬러·노멀·메탈릭/러프니스 패킹. <strong>독립 발광(emissive) 맵 없음</strong> — 주황 룬은 베이스컬러 텍스처의 색입니다.</td><td>GLB 이미지·재질 확인</td></tr>
+                <tr><td>치수·피벗·스케일</td><td>위 표의 16행. 전 오브젝트 바닥 피벗(ymin=0)</td><td>GLB 치수·경계 확인, Blender 재오픈</td></tr>
+                <tr><td>경계 결함(비매니폴드 등)</td><td>미측정 — 이번 확인 범위 밖</td><td>—</td></tr>
+                <tr><td>엔진</td><td>Godot 4.8 headless GLB 임포트: 16 MeshInstance, 44,000 tris, 피벗·UV·노멀·2K PBR 로드 확인. <strong>인게임·충돌·보행·플레이 테스트는 하지 않음</strong></td><td>headless 임포트 로그</td></tr>
+                <tr><td>직접 보정한 곳</td><td>Blender에서 소품 15종 개별 분리·이름·바닥 피벗(ymin=0). 14번 갈라진 석판은 두 조각을 한 오브젝트로 유지. 분리 뒤에도 UV·공유 재질 그대로.</td><td>Blender 작업·GLB 대조</td></tr>
+                <tr><td>측정한 보정 시간</td><td>미측정</td><td>—</td></tr>
+                <tr><td>상업 이용·출처 조건</td><td>Meshy Pro 계정 생성물. 생성 시점 플랜·약관·출처 표기 조건 최종 확인 전</td><td>보류</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. 따라하기 3단계</h2>
+
+          <h3>1단계 — 입력과 생성: 원화는 “한 장에 나란히”</h3>
+          <p>
+            소품마다 따로 뽑으면 횟수와 크레딧이 그만큼 듭니다. 이번에는 15종 원화를 간격을 둔 45도 계열 시트 <em>한 장</em>으로 합쳐 넣고,
+            Meshy Pro에서 <strong>소품 15종을 이미지→3D 한 번(30크레딧)</strong>으로 받았습니다. 결과는 소품 15종 합계 28,000 tris와 하나의 2K PBR 세트(베이스컬러·노멀·메탈릭/러프니스)입니다.
+            한 번에 받으면 텍스처 세트를 15종이 함께 쓰기 때문에 색·이끼 톤이 저절로 한 세트로 맞습니다.
+          </p>
+          <p>
+            대신 각 소품의 해상도는 시트에서 차지하는 크기에 묶입니다. 룬 기둥(01)·떨어진 머리(03)처럼 앞에 내세울 부품은 원화를 더 크게 따로 뽑아 두는 편이 안전합니다.
+          </p>
+
+          <h3>2단계 — Blender에서 손보기: “받은 그대로”는 한 덩어리</h3>
+          <p>
+            갓 받은 메시는 15종이 붙어 있는 덩어리입니다. Blender에서 <strong>소품 15종만</strong> 개별 오브젝트로 분리하고, 이름(<code>01_rune_pillar_a</code> … <code>15_steps_platform</code>)과
+            바닥 피벗(ymin=0)을 잡았습니다. 14번 갈라진 석판은 두 조각이지만 바닥에 나란히 놓이는 한 부품이라 <strong>한 오브젝트로 유지</strong>했습니다.
+            분리한 뒤에도 UV 1채널과 공유 재질(2K PBR)은 그대로입니다.
+            수호상 본체는 새로 뽑지 않고 기존 Meshy Pro 생성본(생성 30 + 리메시 5 = 35크레딧)을 Meshy 안에서 Remesh 16K로 줄여 썼습니다. 소품 30크레딧과 합친 전체 제작 누계는 65크레딧입니다.
+          </p>
+
+          <h3>3단계 — 내보내기와 검증: 확인한 것과 못 한 것</h3>
+          <p>
+            최종 GLB는 16개 오브젝트, 44,000 tris, 2K PBR 텍스처 6장입니다. Godot 4.8 headless 임포트에서 MeshInstance 16개·트라이 합계·피벗·UV·노멀·텍스처 로드까지 확인했습니다.
+            GLB에는 스튜디오 바닥과 조명을 넣지 않았습니다.
+            반면 인게임 플레이·캐릭터 보행·충돌 판정은 해 본 적이 없습니다. “엔진에 그냥 넣으면 바로 게임이 된다”고 말할 수 없는 이유입니다.
+          </p>
+
+          <h2>4. 이 모델에 없는 것 / 그대로 쓰면 안 되는 경우</h2>
+          <ul>
+            <li><strong>리깅·애니메이션:</strong> 없음. 움직이는 부품이 아니라 정적인 배치 소품·구조물입니다.</li>
+            <li><strong>충돌·LOD·보행 판정:</strong> 없음. 프로젝트에 맞게 직접 세팅해야 합니다.</li>
+            <li><strong>발광(emissive):</strong> 독립 발광 맵 없음. 주황 룬은 베이스컬러 텍스처 색이라, 빛나는 연출이 필요하면 별도 재질·마스크를 얹어야 합니다.</li>
+            <li><strong>엔진 호환성:</strong> Godot 4.8 headless 임포트 확인까지만. 다른 엔진·버전·실기기 테스트는 하지 않았습니다.</li>
+            <li><strong>게임 레디 여부:</strong> 미검증 — 실제 대상 엔진에서 테스트하기 전에는 게임 레디라고 부르지 않습니다.</li>
+            <li><strong>.blend·FBX 파일:</strong> 판매 배포본은 GLB 1파일 전용(zip 24.1MB, 2K PBR 텍스처 6장 내장)이라 .blend·FBX·별도 텍스처 폴더는 포함하지 않습니다.</li>
+          </ul>
+          <div class="note">
+            <strong>솔직히 남아 있는 약점 3가지</strong>
+            ① 잔해 A(<code>05_rubble_a</code>)가 5,328 tris로 소품 중 가장 무겁습니다 — 작은 더미인데 폴리곤이 제일 많아 리메시로 줄일지 판단이 필요합니다.
+            ② 이끼 바위 4종은 서로 비슷하고 둥근 바위(<code>10</code>)는 매끈한 편입니다 — 배치할 때 회전·스케일을 흩어 쓰면 가려집니다.
+            ③ 석판 12~14는 두께가 얇아 바닥에 붙어 보입니다. 또 원화의 룬 기둥 각인은 단순한 다이아 룬이고 아치 블록은 조금 투박합니다.
+          </div>
+
+          <h2>5. 직접 해 보려면 — 제휴 링크 1개</h2>
+          <p>
+            위 과정에 쓴 도구는 Meshy입니다. 같은 방식(소품 원화 시트 한 장 → 이미지→3D 1회 → Blender에서 분리·피벗)으로 시작해 볼 수 있습니다.
+            아래 버튼은 Meshy 공식 사이트로 가는 제휴 링크입니다. 링크로 유료 플랜을 구독하면 구매 가격에는 영향이 없고, 저는 제휴 수수료를 받을 수 있습니다.
+          </p>
+          <p>
+            <a class="btn" href="https://meshy.sjv.io/c/8407154/3948820/54581" rel="sponsored nofollow noopener">Meshy 공식 사이트에서 시작하기 →</a>
+          </p>
+          <p><small>이 글의 제휴 링크는 Meshy 유료 플랜 구독과 연결됩니다. 이 에셋의 구매·다운로드와는 별개이며, 가격·약관은 Meshy 공식 페이지에서 확인하세요. (링크 확인일 2026-12-19)</small></p>
+
+          <h2>6. 출처·AI 고지</h2>
+          <ul>
+            <li><strong>원화:</strong> 뮤즈 v2 원화 15종(2026-12-19 제작, 본인 제작물)을 45도 시트로 합성해 입력</li>
+            <li><strong>생성 도구:</strong> Meshy Pro — 형상 Meshy 7.5 + 텍스처 Meshy 7 PBR. 소품 15종 일괄 작업 <code>01a29220-e531-763a-a9b8-c642cc6663cd</code>(1회·30크레딧, 2026-12-20) · 수호상 본체 기존 작업 <code>01a291c9-0917-76c9-84d1-3dbb4a2e808f</code>(생성 30 + 리메시 5 = 35크레딧, Remesh 16K 재사용) · 전체 제작 누계 65크레딧</li>
+            <li><strong>AI가 한 일:</strong> 원화 시트에서 형상·텍스처 생성 / <strong>직접 한 일:</strong> Blender 4.3에서 소품 15종 개별 분리·이름·바닥 피벗, GLB 내보내기, Godot 4.8 headless 임포트 확인</li>
+            <li><strong>확인 날짜:</strong> 2026-12-20 (수치·치수는 이 날짜의 최종 GLB 기준)</li>
+          </ul>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="08-publish-3places.html">작은 파일 1장, 어디에 올려야 보일까? 초보가 오늘 공개하는 3곳 →</a>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구(Meshy)로 만든 에셋의 제작기이며, 제휴 링크가 포함되어 있습니다. 실측값은 2026-12-20 최종 GLB 검사 기준이고 인게임·충돌 테스트는 포함하지 않았습니다. 정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

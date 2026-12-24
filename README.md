@@ -1,0 +1,52 @@
+# 하마의 AI 실전 노트
+
+초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 & 실전 가이드 정적 블로그.
+
+- 사이트 주소: https://roshalde1567.github.io/
+- 저장소: `roshalde1567/roshalde1567.github.io` (Public)
+- 호스팅: GitHub Pages (`main` 브랜치 루트, Jekyll 미사용 — `.nojekyll`)
+
+## 이전 주소 안내
+
+- 2026-12-24 이전까지는 `roshalde1567/hama-ai-blog` 저장소의 `https://roshalde1567.github.io/hama-ai-blog/` 경로에서 운영했습니다.
+- 루트 승격 이후 새 주소는 `https://roshalde1567.github.io/` 하나이며, 모든 파일의 링크·`canonical`·`og:url`·`sitemap.xml`·`robots.txt`가 루트 기준으로 바뀌었습니다.
+- 옛 경로는 `hama-ai-blog` 저장소에 안내용 리디렉션 페이지를 남길 예정입니다(루트 배포 후 HTTP 200 확인 뒤).
+
+## 구성
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` | 메인 페이지 |
+| `posts/01-ai-prompt-3rules.html` | 1화 가이드 — 챗GPT 질문하는 법 3가지 |
+| `posts/02-blog-first-line.html` | 2화 가이드 — AI 글의 첫 문장 고치기 |
+| `posts/03-notice-10min.html` | 3화 가이드 — 학원·학교 안내문 3줄 공식 |
+| `posts/04-roblox-meme.html` | 4화 가이드 — 아이 말 통역하는 AI 3줄 공식 |
+| `posts/05-gpt-vs-gemini.html` | 5화 가이드 — 챗GPT vs 제미나이, 무료로 나눠 쓰는 조합 |
+| `posts/06-sidehustle-zero.html` | 6화 가이드 — 쿠팡·디지털 부업, 초보가 놓치는 1가지 |
+| `posts/07-small-file-checklist.html` | 7화 가이드 — 작은 파일 1개, 초보가 오늘 만드는 체크리스트 3가지 |
+| `posts/08-publish-3places.html` | 8화 가이드 — 작은 파일 1장, 초보가 오늘 공개하는 3곳 |
+| `posts/09-home-repair-ai.html` | 9화 가이드 — 삐걱 의자·뻑뻑한 서랍, 초보 아빠가 AI한테 먼저 물어보는 법 |
+| `posts/10-homework-ai-debate.html` | 10화 가이드 — 초등 아이 숙제 AI 활용, 엄마 vs 아빠 찬반 정리와 3줄 기준 |
+| `posts/11-teen-tease-reply-ai.html` | 11화 가이드 — 사춘기 아들 엄마 놀리기, 화내기 전에 AI로 유쾌하게 받아치는 3줄 |
+| `posts/12-dad-ai-4tips.html` | 12화 가이드 — 초등 아빠 되고 깨달은 AI 활용법 4가지, 왕초보 부모 실전 루틴 |
+| `posts/13-parent-notice-check.html` | 13화 가이드 — 학부모 단톡방 공지 보내기 1분 전, 선생님·총무 부모 실수 줄이는 AI 점검 4가지 |
+| `posts/14-dad-diary-prep.html` | 14화 가이드 — 녹색어머니·준비물 전쟁에 AI 써 본 날, 아빠의 생활 일기 3단계 정리 |
+| `posts/15-two-kids-ai-tone.html` | 15화 가이드 — 같은 질문에 첫째 vs 둘째 반응이 이렇게 다르네, 두 아이 눈높이 맞추는 AI 한 줄 |
+| `posts/16-pdf-summary-check.html` | 16화 가이드 — AI 가정통신문·PDF 요약 10초, 부모가 꼭 확인해야 할 2가지 |
+| `posts/17-winter-vacation-plan.html` | 17화 가이드 — 겨울방학 생활계획표, 아이와 함께 AI로 3줄 짜는 법 |
+| `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
+| `about.html` | 소개 |
+| `privacy.html` | 개인정보처리방침 (Google AdSense 쿠키 안내 포함) |
+| `contact.html` | 문의 (wgs18roshalde@gmail.com) |
+| `sitemap.xml` / `robots.txt` | 검색엔진 등록용 |
+| `assets/` | 스타일시트, 파비콘, 4컷 만화 이미지(원본 PNG + 카드용 WebP 썸네일) |
+
+## 새 글 추가하기
+
+1. `posts/`에 HTML 파일을 만들고 `assets/style.css`를 링크합니다. (경로: `../assets/style.css`)
+2. `index.html`의 글 카드 목록과 `sitemap.xml`에 추가합니다.
+3. 상대 경로를 유지하면 `https://roshalde1567.github.io/` 루트에서 그대로 동작합니다. 루트 기준 절대 링크는 `/assets/...`처럼 씁니다.
+
+## 광고
+
+Google AdSense 승인 전 단계입니다. 승인 후 `ads.txt`와 광고 스크립트를 추가합니다.
