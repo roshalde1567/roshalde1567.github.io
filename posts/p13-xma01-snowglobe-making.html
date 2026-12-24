@@ -149,11 +149,6 @@
             <figcaption>Tripo H3.5에 넣은 45도 원화(입력 이미지, 1024×1024) — 맑은 유리 돔 안에 오두막과 눈이 보입니다.</figcaption>
           </figure>
 
-          <figure class="figure">
-            <img src="../assets/p13-xma01-clay.jpg" width="1400" height="715" alt="Tripo H3.5 뷰어의 클레이(솔리드) 뷰 화면 캡처. 유리 돔이 통째로 흰 무광 형상으로 보이고, 오른쪽 위에 Faces 4988004, Vertices 2577159 라고 표시되어 있다." loading="lazy">
-            <figcaption>Tripo H3.5 클레이(솔리드) 뷰 — Faces 4,988,004 · Vertices 2,577,159. 돔이 통째로 흰 형상인 것을 확인할 수 있습니다.</figcaption>
-          </figure>
-
           <h2>2. 무엇이 문제였나 — “1 메시 · 1 재질”의 벽</h2>
           <p>
             AI가 만든 3D 파일을 열어 보면 먼저 확인하는 것이 있습니다. <strong>메시가 몇 개인지, 재질이 몇 개인지</strong>입니다.
@@ -175,6 +170,11 @@
             지운 범위는 QA 메모에 남겨야 합니다. “유리를 새로 씌웠다”고만 적으면 나중에 무엇이 원본이고 무엇이 새것인지 알 수 없기 때문입니다.
           </p>
 
+          <figure class="figure">
+            <img src="../assets/p13-xma01-clay.jpg" width="1400" height="715" alt="Tripo H3.5 뷰어의 클레이(솔리드) 뷰 화면 캡처. 유리 돔이 통째로 흰 무광 형상으로 보이고, 오른쪽 위에 Faces 4988004, Vertices 2577159 라고 표시되어 있다." loading="lazy">
+            <figcaption>Tripo H3.5 클레이(솔리드) 뷰 — Faces 4,988,004 · Vertices 2,577,159. 돔이 통째로 흰 형상인 것을 확인할 수 있습니다.</figcaption>
+          </figure>
+
           <h2>3. 첫 관문 — Blender가 meshopt 압축을 열지 못했다</h2>
           <p>
             원본 GLB는 gltfpack으로 압축돼 있었습니다. Blender 4.3.2에서 열기를 시도했더니 <code>EXT_meshopt_compression</code>을
@@ -191,6 +191,12 @@
             압축을 푼 원본에서 유리 부분을 다시 확인했습니다. 투명해야 할 돔이 지붕·눈 바닥과 붙은 채 흰 껍질로 굳어 있어서,
             공간과 색을 기준으로 바깥 흰 껍질을 분리해 냈습니다.
           </p>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-before.jpg" width="1400" height="715" alt="BEFORE. Tripo 뷰어에 표시된 원본 모델. 유리 돔이 불투명한 흰빛 껍질로 보이고, 안쪽에 오두막과 전나무, 빨간 양말이 보인다. 오른쪽 위에 Faces 4988004, Vertices 2577159." loading="lazy">
+            <figcaption>BEFORE — Tripo H3.5 원본의 유리 돔. 투명하지 않고 불투명한 흰빛 껍질로 구워져 있습니다.</figcaption>
+          </figure>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -210,22 +216,18 @@
               </tbody>
             </table>
           </div>
+
+          <figure class="figure">
+            <img src="../assets/p13-xma01-after.jpg" width="720" height="1280" alt="AFTER. Blender Cycles로 렌더한 모델. 유리 돔이 투명해서 안쪽의 눈 덮인 오두막, 따뜻한 창불, 빨간 양말, 전나무, 랜턴이 선명하게 보이고 돔 안에 작은 눈 입자가 보인다." loading="lazy">
+            <figcaption>AFTER — Blender Cycles 렌더의 투명 유리 돔(IOR 1.45)과 돔 안쪽 눈. 안쪽 오두막과 원본 4K 텍스처는 그대로 보존했습니다.</figcaption>
+          </figure>
+
           <p>
             여기서 <code>transmission</code>과 <code>alphaMode</code>는 다릅니다. glTF에서 <code>KHR_materials_transmission</code>은
             빛이 재질을 통과해 굴절되는 <strong>투명 유리</strong>를 뜻하고, <code>alphaMode</code>는 재질을 알파값으로
             <strong>반투명</strong>하게 만드는 설정입니다. 원본에는 <code>alphaMode</code>가 없는 대신 돔이 흰빛 껍질로 구워져 있었고,
             수정본에는 유리 돔에 transmission을 적용했습니다.
           </p>
-
-          <figure class="figure">
-            <img src="../assets/p13-xma01-before.jpg" width="1400" height="715" alt="BEFORE. Tripo 뷰어에 표시된 원본 모델. 유리 돔이 불투명한 흰빛 껍질로 보이고, 안쪽에 오두막과 전나무, 빨간 양말이 보인다. 오른쪽 위에 Faces 4988004, Vertices 2577159." loading="lazy">
-            <figcaption>BEFORE — Tripo H3.5 원본의 유리 돔. 투명하지 않고 불투명한 흰빛 껍질로 구워져 있습니다.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <img src="../assets/p13-xma01-after.jpg" width="720" height="1280" alt="AFTER. Blender Cycles로 렌더한 모델. 유리 돔이 투명해서 안쪽의 눈 덮인 오두막, 따뜻한 창불, 빨간 양말, 전나무, 랜턴이 선명하게 보이고 돔 안에 작은 눈 입자가 보인다." loading="lazy">
-            <figcaption>AFTER — Blender Cycles 렌더의 투명 유리 돔(IOR 1.45)과 돔 안쪽 눈. 안쪽 오두막과 원본 4K 텍스처는 그대로 보존했습니다.</figcaption>
-          </figure>
 
           <div class="note">
             <strong>비교 컷과 관련한 안내</strong>
