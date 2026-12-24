@@ -34,6 +34,7 @@
 | `posts/15-two-kids-ai-tone.html` | 15화 가이드 — 같은 질문에 첫째 vs 둘째 반응이 이렇게 다르네, 두 아이 눈높이 맞추는 AI 한 줄 |
 | `posts/16-pdf-summary-check.html` | 16화 가이드 — AI 가정통신문·PDF 요약 10초, 부모가 꼭 확인해야 할 2가지 |
 | `posts/17-winter-vacation-plan.html` | 17화 가이드 — 겨울방학 생활계획표, 아이와 함께 AI로 3줄 짜는 법 |
+| `posts/18-ai-three-promises.html` | 18화 가이드 — 겨울방학 아이 AI 사용, 부모가 먼저 알려 둘 3가지 약속 |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `about.html` | 소개 |
 | `privacy.html` | 개인정보처리방침 (Google AdSense 쿠키 안내 포함) |
