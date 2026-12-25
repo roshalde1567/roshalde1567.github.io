@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-8227019945860258">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8227019945860258" crossorigin="anonymous"></script>
+  <title>Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 — 실측 6메시·12,491 tris 제작기 | 하마의 AI 실전 노트</title>
+  <meta name="description" content="Meshy Image to 3D로 원화 한 장에서 한 덩어리 메시를 생성하고 Blender에서 여섯 캐릭터(DF01~DF06)로 나눈 제작기. 실측 6메시·12,491 tris, 공유 1024×1024 디퓨즈, Godot 4.8 정적 임포트 확인. 비매니폴드 65개·리깅 미검증까지 그대로 적었고, 2026-12-25 확인한 Meshy 연말 코드 XMASGIFT70·HAMAKIM 조건도 정리했습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/meshy-yearend-six-friends-making.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 — 실측 6메시·12,491 tris 제작기">
+  <meta property="og:description" content="원화 한 장 → Meshy Image to 3D 1회 → Blender에서 여섯 캐릭터로 분리 → 공유 1K 디퓨즈. 실측 6메시·12,491 tris, Godot 4.8 정적 임포트 확인, 비매니폴드 65개·리깅 미검증.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/meshy-yearend-six-friends-making.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/meshy-yearend-cover.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 — 실측 6메시·12,491 tris 제작기">
+  <meta name="twitter:description" content="원화 한 장 → Meshy 1회 생성 → Blender에서 여섯 캐릭터로 분리. 실측 6메시·12,491 tris·공유 1024×1024 디퓨즈, Godot 4.8 정적 임포트 확인. 리깅·폐쇄 볼륨·재베이크는 검증 전.">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/meshy-yearend-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 — 실측 6메시·12,491 tris 제작기",
+    "description": "Meshy Image to 3D로 원화 한 장에서 한 덩어리 메시를 생성하고 Blender에서 여섯 캐릭터(DF01~DF06)로 나눈 제작기. 실측 6메시·12,491 tris, 공유 1024×1024 디퓨즈, Godot 4.8 정적 임포트 확인. 비매니폴드 65개·리깅 미검증까지 그대로 적었고, 2026-12-25 확인한 Meshy 연말 코드 XMASGIFT70·HAMAKIM 조건도 정리했습니다.",
+    "image": "https://roshalde1567.github.io/assets/meshy-yearend-cover.jpg",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/meshy-yearend-six-friends-making.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기", "item": "https://roshalde1567.github.io/posts/meshy-yearend-six-friends-making.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Loose Parts로 한 번에 여섯 개가 나오나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 이번 원본은 한 덩어리였고, UV 경계를 포함한 조각이 307개로 기록됐습니다. 각 캐릭터에 필요한 조각만 직접 선택해 Separate(Selection)로 나누고, 같은 캐릭터 조각은 필요하면 Join으로 묶었습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "리깅(뼈대)이나 애니메이션도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "검증하지 않았습니다. 비매니폴드 엣지 65개(열린 엣지 64개, 3면 연결 1개)가 남아 있고 리깅·애니메이션·폐쇄 볼륨·충돌·재베이크·3D 프린트는 확인 전입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PBR 텍스처인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 이번 사례는 PBR을 생성하지 않고 1024×1024 디퓨즈 한 장을 여섯 메시가 함께 씁니다. Godot 임포트 로그에서도 albedo·UV만 true이고 normal·rough 맵은 없는 상태로 확인됐습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "XMASGIFT70과 HAMAKIM을 같이 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 두 코드 모두 다른 오퍼와 중복 적용이 되지 않습니다. 하나만 고르세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "HAMAKIM이 Meshy 공식 쿠폰 페이지에 안 보이는데요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Meshy 제휴 담당은 파트너 전용으로 설정한 코드는 Impact 쿠폰 자산 목록에 표시되지 않는다고 회신했습니다. 조건은 60% 첫 달 할인, 만료 없음, 신규 고객, 월간 Pro·Premium·Ultra(연간·갱신 제외), 다른 오퍼와 중복 불가입니다. 결제 화면에서 코드 적용 여부를 확인하세요."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>AI 3D 제작기</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">AI 3D 제작기</span>
+            <time datetime="2026-12-25">2026. 12. 25.</time>
+            <span>읽는 시간 약 12분</span>
+          </div>
+          <h1>Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 — 실측 6메시·12,491 tris 제작기</h1>
+          <p class="lead">
+            버섯, 도토리 기사, 새싹 슬라임, 솔방울, 이끼 골렘, 항아리 도깨비. 여섯 캐릭터를 한 이미지에 배치해
+            <strong>Meshy Image to 3D로 한 번</strong> 생성하고, <strong>Blender에서 여섯 개로 나눠</strong> 정리했습니다.
+            정적 임포트는 Godot 4.8에서 확인했고, 리깅·폐쇄 볼륨·재베이크는 아직 검증 전입니다.
+            2026년 12월 24일 작업 기준의 실측값과, 확인하지 못한 것까지 그대로 적은 제작기입니다.
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+
+          <div class="note" role="note" aria-label="광고·제휴 고지">
+            <strong>[광고·제휴] 이 콘텐츠에는 Meshy 제휴 링크가 포함되어 있습니다.</strong>
+            링크를 통해 유료 플랜을 구독하시면 구매 가격에는 영향이 없고, 저는 제휴 수수료를 받을 수 있습니다.
+            이 제작기는 에셋 판매와 별개입니다.
+          </div>
+
+          <h2>결론 먼저 — 3줄 요약</h2>
+          <ul class="checklist">
+            <li><strong>무엇을 만들었나:</strong> 한 장의 원화에서 여섯 캐릭터를 Meshy Image to 3D로 한 번에 생성해 한 덩어리 메시로 받은 뒤, Blender에서 DF01 MUSHROOM부터 DF06 JAR GOBLIN까지 여섯 메시로 나눴습니다. 공유 1024×1024 디퓨즈 한 장을 유지하고 표정·갓 패치만 직접 색칠했습니다(변경 5,593 texel, 기하 구조·UV 유지).</li>
+            <li><strong>실측 결과:</strong> 최종 GLB는 6메시·12,491 triangles·공유 1024×1024 BaseColor입니다. Godot 4.8 정적 임포트에서 여섯 메시 모두 albedo와 UV를 확인했고 실패는 0건이었습니다.</li>
+            <li><strong>한계:</strong> 비매니폴드 엣지 65개(열린 엣지 64개, 3면 연결 1개)가 남아 있습니다. 리깅·애니메이션·폐쇄 볼륨·충돌·재베이크·3D 프린트는 검증 전이라 이 모델을 완전한 게임 레디라고 부르지 않습니다. PBR 텍스처도 생성하지 않았습니다.</li>
+          </ul>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-cover.jpg" width="1080" height="1440" alt="어두운 초록 배경에 '광고·제휴 포함 / MESHY FIELD NOTES / 여섯 마리, 한 번의 생성' 문구와 함께 버섯, 도토리 기사, 새싹 슬라임, 솔방울, 이끼 골렘, 항아리 도깨비 6종 캐릭터가 크림색 사각 패널에 나란히 서 있다. 아래에 '한 장의 원화로 시작', '외곽선 연출은 GLB 미포함' 문구가 있다.">
+            <figcaption>「Meshy Field Notes 01」 커버 — 여섯 캐릭터의 실제 메시 정면 투영 이미지에 제목·고지 문구를 얹은 합성(외곽선 연출은 GLB에 포함되지 않음)</figcaption>
+          </figure>
+
+          <h2>1. 한 장으로 시작하기</h2>
+          <p>
+            작은 버섯, 도토리 기사, 새싹 슬라임, 솔방울, 이끼 골렘과 항아리 도깨비를 한 세트로 생각했습니다.
+            빠른 AI 생성 못지않게 중요한 것은 그 여섯 친구를 게임 안에서 각자 움직여 배치할 수 있는 형태로 정리하는 일이었습니다.
+            이번 사례의 시작은 Meshy, 마감은 Blender였습니다.
+          </p>
+          <p>
+            캐릭터의 크기와 실루엣을 다르게 하되 같은 시점·광원·색채를 유지하고, 여섯 캐릭터 사이에 충분한 여백을 준 이미지 한 장을 준비합니다.
+            그 이미지 한 장으로 Meshy Image to 3D에서 한 번만 생성해 봅니다. 이 사례는 제작 기록상
+            <strong>T2.5 + N1 diffuse-only, 1회 15크레딧(잔액 915→900)</strong>이었고, 같은 설정에서 같은 단가와 같은 결과가 보장되지는 않습니다.
+            실행 전 현재 화면의 예상 차감·권리·비공개 옵션을 직접 확인하세요.
+            설정 화면 스크린샷은 확보하지 않았기 때문에 버튼 이름과 화면 위치는 단정하지 않습니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">기록 값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">입력</th>
+                  <td>여섯 캐릭터를 한 장에 배치한 원화 이미지 1장</td>
+                </tr>
+                <tr>
+                  <th scope="row">생성 설정</th>
+                  <td>Meshy Image to 3D · T2.5 + N1 diffuse-only</td>
+                </tr>
+                <tr>
+                  <th scope="row">횟수·차감</th>
+                  <td>1회 · 15크레딧(915→900)</td>
+                </tr>
+                <tr>
+                  <th scope="row">생성 직후 상태</th>
+                  <td>캐릭터가 하나로 붙은 한 덩어리 메시</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. 실제 메시를 열어 보고 캐릭터별로 분리</h2>
+          <p>
+            원본은 한 메시였습니다. Blender에서 원본 GLB를 복제해 보존하고, Edit Mode에서 실제로 연결된 조각과 위치를 보며
+            캐릭터별로 선택해 Separate(Selection), 필요하면 Join으로 같은 캐릭터 조각만 묶습니다.
+            <strong>Loose Parts 한 번으로 여섯 완제품이 나오는 것은 아닙니다.</strong> 이 사례의 UV 경계 포함 조각 수는 307개로 기록됐습니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-01-wire.jpg" width="1440" height="1440" alt="여섯 캐릭터의 와이어프레임. 버섯, 도토리 기사, 새싹 슬라임, 솔방울, 이끼 골렘, 항아리 도깨비 순으로 삼각형 메시가 촘촘히 보이며, 크림색 배경에 정면으로 나란히 서 있다.">
+            <figcaption>실제 메시 와이어프레임 — 여섯 캐릭터로 나눈 뒤의 토폴로지(합계 12,491 tris)</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-02-clay.jpg" width="1440" height="1440" alt="같은 여섯 캐릭터의 클레이 렌더. 색을 벗긴 베이지색 형상으로 버섯, 도토리 기사, 새싹 슬라임, 솔방울, 이끼 골렘, 항아리 도깨비의 부피가 보인다.">
+            <figcaption>클레이 렌더 — 텍스처를 벗긴 형상 확인용</figcaption>
+          </figure>
+
+          <p>
+            캐릭터를 하나씩 선택해 다른 캐릭터의 조각이 같이 움직이지 않는지 확인하고 이름을 DF01~06으로 정리했습니다.
+            Godot 4.8 임포트 로그에서 측정된 메시별 삼각형 수는 아래와 같습니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">메시 이름</th>
+                  <th scope="col">캐릭터</th>
+                  <th scope="col">triangles</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>DF01_Mushroom</td><td>버섯</td><td>2,163</td></tr>
+                <tr><td>DF02_Acorn_Knight</td><td>도토리 기사</td><td>2,342</td></tr>
+                <tr><td>DF03_Sprout_Slime</td><td>새싹 슬라임</td><td>1,380</td></tr>
+                <tr><td>DF04_Pinecone</td><td>솔방울</td><td>2,565</td></tr>
+                <tr><td>DF05_Moss_Golem</td><td>이끼 골렘</td><td>1,719</td></tr>
+                <tr><td>DF06_Jar_Goblin</td><td>항아리 도깨비</td><td>2,322</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><small>근거: Godot 4.8 임포트 로그 <code>DF_Forest_Monsters_V06.glb meshes=6 tris=12491</code> · 실패 0건</small></p>
+
+          <h2>3. 한 장의 디퓨즈를 유지하고 스타일 살리기</h2>
+          <p>
+            UV를 유지하고 머티리얼·1K 공유 디퓨즈를 각 메시가 함께 참조하도록 합니다. 이 사례는 <strong>PBR을 생성하지 않았습니다.</strong>
+            Blender EEVEE에서 Shader to RGB → Constant 3단 램프 → 색상 맵과 결합 → Emission으로 툰 계열의 명암을 구성했습니다.
+            버전에 따라 Shader to RGB의 렌더 엔진 제약을 확인하세요.
+            GLB/FBX에는 Blender 전용 툰 노드나 합성 외곽선이 자동으로 들어가지 않습니다.
+            커버와 아래 이미지에 보이는 외곽선은 연출용이며 GLB 파일에는 포함되지 않습니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-03-atlas.png" width="1024" height="1024" alt="여섯 캐릭터의 색과 얼굴이 한 장에 모여 있는 정사각형 텍스처 아틀라스. 크림색 바탕에 빨간 버섯 갓, 갈색 도토리, 청록 새싹 슬라임, 솔방울 조각, 회색 이끼 골렘, 자주색 항아리 도깨비의 색면이 나뉘어 있다.">
+            <figcaption>공유 1024×1024 BaseColor 아틀라스 — UV를 유지한 한 장의 색상 맵</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-04-six.jpg" width="1800" height="1500" alt="'GOBLIN GROVE 06 / FOREST CREATURES / STATIC 3D ASSETS' 라며 여섯 캐릭터가 이름표와 함께 놓인 정면 이미지. 01 MUSHROOM, 02 ACORN KNIGHT, 03 SPROUT SLIME, 04 PINECONE, 05 MOSS GOLEM, 06 JAR GOBLIN, 아래에 1K SHARED DIFFUSE·GLB/FBX/BLEND·12,491 TRIANGLES 라고 적혀 있다.">
+            <figcaption>여섯 메시 실제 정면 모습 — 1K 공유 디퓨즈(커버 이미지의 외곽선 연출은 GLB 미포함)</figcaption>
+          </figure>
+
+          <p>
+            표정과 갓 패치는 UV를 유지한 채 Blender 작업으로 로컬 색상 맵을 수정했습니다. 변경 5,593 texel, 원본 구조·UV는 그대로입니다.
+            Meshy가 자동으로 바꿨다는 표현은 쓰지 않습니다 — 이 부분은 직접 칠한 것입니다.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/meshy-yearend-05-face.jpg" width="1260" height="1790" alt="위쪽 'V05 / Original expressions'에는 여섯 캐릭터가 모두 찡그린 표정이고, 아래쪽 'V06 / UV-painted texture, unchanged geometry'에는 새싹 슬라임이 웃는 표정으로 바뀌고 도토리 기사 등 얼굴 색이 달라진 모습이다.">
+            <figcaption>V05 원본 표정(위)과 V06 UV 페인팅 후 표정(아래) — 기하 구조는 그대로</figcaption>
+          </figure>
+
+          <h2>4. 실제 게임 엔진에서 개별로 배치 가능한지 확인</h2>
+          <p>
+            바운딩 박스 바닥의 Z와 각 개체의 중심 XY를 기준으로 원점을 정리해 GLB/FBX로 내보내고, 다시 Blender로 가져온 뒤
+            Godot 4.8에서 각 메시의 UV·albedo·크기를 확인했습니다. 실제 6메시, 12,491 triangles, 공유 1024×1024 BaseColor입니다.
+            겉보기와 엔진 정적 표시 검증만 통과했고, <strong>65개 비매니폴드 엣지(열린 엣지 64개, 3면 연결 1개)</strong>가 남습니다.
+            리깅·폐쇄 볼륨·충돌·재베이크·3D 프린트 검증 전이므로 이 결과를 완전한 게임 레디라고 부르지 않습니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">확인한 것</th>
+                  <td>6메시 분리 · 12,491 tris · 공유 1024×1024 디퓨즈 · Godot 4.8 정적 임포트(albedo true, UV true, normal false, rough false) · 실패 0건</td>
+                </tr>
+                <tr>
+                  <th scope="row">확인하지 않은 것</th>
+                  <td>리깅·애니메이션, 폐쇄 볼륨(비매니폴드 65개), 충돌·LOD, 재베이크, 3D 프린트, 인게임 플레이 테스트</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>5. 직접 따라 할 때 기억할 것</h2>
+          <ul class="checklist">
+            <li><strong>입력은 원화 한 장:</strong> 같은 시점·광원·색채 안에서 여섯 캐릭터가 겹치지 않고 서 있게 배치합니다.</li>
+            <li><strong>생성은 한 번:</strong> Image to 3D로 한 번만 만듭니다. 이 사례는 1회 15크레딧(915→900)이었습니다.</li>
+            <li><strong>분리는 수동으로:</strong> 원본 GLB를 복제해 보존하고, Edit Mode에서 조각을 직접 골라 Separate·Join합니다.</li>
+            <li><strong>텍스처는 공유:</strong> UV를 유지한 1K 디퓨즈 한 장을 여섯 메시가 함께 씁니다. 이번에는 PBR을 만들지 않았습니다.</li>
+          </ul>
+          <p>
+            같은 장면에 쓸 작은 세트를 만드는 비용·시간 절감 방식의 사례이지, 모든 모델에 같은 방법이 통하는 것은 아닙니다.
+            특히 서로 붙어 생성된 파츠와 뒤쪽 UV·텍스처는 별도 확인이 필요합니다.
+          </p>
+
+          <h2>6. Meshy 연말 혜택 — 2026-12-25 확인 기준</h2>
+          <p>
+            이 제작에 쓴 Meshy는 2026년 12월 말 기준 두 가지 프로모션 코드를 안내하고 있습니다.
+            아래 조건은 2026-12-25에 Meshy 제휴 담당(Marina Liu)의 이메일 회신과 Impact.com 파트너 화면으로 확인한 내용입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">코드</th>
+                  <th scope="col">할인</th>
+                  <th scope="col">유효기간</th>
+                  <th scope="col">조건</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>XMASGIFT70</code></th>
+                  <td>신규 고객 월간 Pro·Premium·Ultra 첫 달 70%</td>
+                  <td>2026-12-31(UTC)까지</td>
+                  <td>신규 고객 한정 · 연간·갱신 제외 · 다른 오퍼와 중복 불가</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>HAMAKIM</code></th>
+                  <td>신규 고객 월간 Pro·Premium·Ultra 첫 달 60%</td>
+                  <td>만료일 없음(2026-12-25 파트너 확인 기준)</td>
+                  <td>신규 고객 한정 · 연간·갱신 제외 · 다른 오퍼와 중복 불가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><code>HAMAKIM</code>은 2026-12-25 Impact.com에서 Meshy 캠페인(54581)의 파트너 전용 프로모 코드로 등록된 것을 확인했습니다. Meshy 제휴 담당은 파트너 전용 코드는 Impact 쿠폰 자산 목록에 표시되지 않으며, 조건은 60% 첫 달 할인·만료 없음·신규 고객 한정·월간 Pro·Premium·Ultra·연간과 갱신 제외·다른 오퍼와 중복 불가라고 회신했습니다.</li>
+            <li><code>XMASGIFT70</code>은 Impact 쿠폰 약관에 2026-12-31 23:59 미국 태평양시간(2027-01-01 16:59 KST)까지로 표시되어 있습니다. 시간대 표기가 다르니 12월 31일(UTC) 안에 쓰는 것이 안전합니다.</li>
+            <li>두 코드는 다른 오퍼와 중복 적용할 수 없습니다. 한 번에 하나만 쓸 수 있습니다.</li>
+            <li>가격과 조건은 Meshy 공식 페이지와 결제 화면에서 최종 확인하세요. 여기 적은 조건은 2026-12-25 확인 기준이며 바뀔 수 있습니다.</li>
+          </ul>
+          <p><small>[광고·제휴] 아래 버튼은 Meshy 공식 사이트로 가는 제휴 링크입니다. 이 링크를 통해 유료 플랜을 구독하면 구매 가격에는 영향이 없고, 저는 제휴 수수료를 받을 수 있습니다. 조건·수수료율은 Meshy 공식 페이지와 제휴 약관을 확인하세요.</small></p>
+          <p>
+            <a class="btn" href="https://meshy.sjv.io/c/8407154/3948820/54581" rel="sponsored nofollow noopener">Meshy 공식 사이트에서 시작하기 →</a>
+          </p>
+          <p><small>이 글의 제휴 링크는 Meshy 유료 플랜 구독과 연결됩니다. 이 제작기의 모델 구매·다운로드와는 별개입니다. (링크 확인일 2026-12-25)</small></p>
+
+          <h2>7. 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>Loose Parts로 한 번에 여섯 개가 나오나요?</summary>
+              <p>아닙니다. 이번 원본은 한 덩어리였고, UV 경계를 포함한 조각이 307개로 기록됐습니다. 각 캐릭터에 필요한 조각만 직접 선택해 Separate(Selection)로 나누고, 같은 캐릭터 조각은 필요하면 Join으로 묶었습니다.</p>
+            </details>
+            <details>
+              <summary>리깅(뼈대)이나 애니메이션도 되나요?</summary>
+              <p>검증하지 않았습니다. 비매니폴드 엣지 65개(열린 엣지 64개, 3면 연결 1개)가 남아 있고 리깅·애니메이션·폐쇄 볼륨·충돌·재베이크·3D 프린트는 확인 전입니다.</p>
+            </details>
+            <details>
+              <summary>PBR 텍스처인가요?</summary>
+              <p>아닙니다. 이번 사례는 PBR을 생성하지 않고 1024×1024 디퓨즈 한 장을 여섯 메시가 함께 씁니다. Godot 임포트 로그에서도 albedo·UV만 true이고 normal·rough 맵은 없는 상태로 확인됐습니다.</p>
+            </details>
+            <details>
+              <summary>XMASGIFT70과 HAMAKIM을 같이 쓸 수 있나요?</summary>
+              <p>아닙니다. 두 코드 모두 다른 오퍼와 중복 적용이 되지 않습니다. 하나만 고르세요.</p>
+            </details>
+            <details>
+              <summary>HAMAKIM이 Meshy 공식 쿠폰 페이지에 안 보이는데요?</summary>
+              <p>Meshy 제휴 담당은 파트너 전용으로 설정한 코드는 Impact 쿠폰 자산 목록에 표시되지 않는다고 회신했습니다. 조건은 60% 첫 달 할인, 만료 없음, 신규 고객, 월간 Pro·Premium·Ultra(연간·갱신 제외), 다른 오퍼와 중복 불가입니다. 결제 화면에서 코드 적용 여부를 확인하세요.</p>
+            </details>
+          </div>
+
+          <h2>8. AI 고지·출처</h2>
+          <ul>
+            <li><strong>원화:</strong> 캐릭터 6종을 3×2로 배치한 1536×1024 원화 시트 1장</li>
+            <li><strong>생성 도구:</strong> Meshy Image to 3D — T2.5 + N1 diffuse-only, 1회, 15크레딧(915→900), 2026-12-24 제작 기록</li>
+            <li><strong>AI가 한 일:</strong> 원화 한 장에서 한 덩어리 메시와 1K 디퓨즈 생성 / <strong>직접 한 일:</strong> Blender에서 6개 분리·이름·원점 정리, 표정·갓 패치 UV 페인팅(5,593 texel), GLB·FBX 내보내기, Godot 4.8 정적 임포트 확인</li>
+            <li><strong>확인 날짜:</strong> 2026-12-24 (수치·치수는 이 날짜의 최종 GLB와 Godot 임포트 로그 기준)</li>
+          </ul>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="mossbound-sentinel-making.html">Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 — 실측 16메시·44,000 tris 제작기 →</a>
+            <a href="p13-xma01-snowglobe-making.html">AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 — XMA01 제작기 →</a>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구(Meshy)로 만든 에셋의 제작기이며, 제휴 링크가 포함되어 있습니다.
+            실측값은 2026-12-24 최종 GLB·Godot 임포트 로그 기준이고 리깅·인게임 플레이 테스트는 포함하지 않았습니다.
+            정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

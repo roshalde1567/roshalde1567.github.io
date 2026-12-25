@@ -39,6 +39,7 @@
 | `posts/20-year-end-family-reflection.html` | 20화 가이드 — 새해 전날, 가족이 함께 쓰는 '올해 잘한 일 3가지' AI 회고 |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `posts/p13-xma01-snowglobe-making.html` | AI 3D 제작기 — AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 (XMA01, 실측 69메시·4,167,038 tris) |
+| `posts/meshy-yearend-six-friends-making.html` | AI 3D 제작기 — Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 (실측 6메시·12,491 tris, 공유 1K 디퓨즈, Godot 4.8 정적 임포트 / 제휴 고지·메시 연말 코드 XMASGIFT70·HAMAKIM 조건 포함) |
 | `posts/ai-office-01-why-failed.html` | AI 사무실 운영기 1편 — AI 사무실 만들었다가 망한 3가지 이유 (4개 AI 팀 교정·시작 세트 8줄·체크리스트·FAQ, 캐러셀 10장) |
 | `posts/ai-office-02-coaching-rollback.html` | AI 사무실 운영기 2편 — AI를 바보 만들지 않는 코칭 로그 & 롤백 공식 (상황→행동→이유 3파트·1→2회차 채점 로그·기준선 태그 롤백·자가 점검표 8줄·FAQ, 캐러셀 10장) |
 | `posts/ai-office-03-single-lead.html` | AI 사무실 운영기 3편 — 왜 대장은 딱 1명이어야 하나: 막힘없는 추진력과 브레이크를 동시에 쥐는 법 (5가지 이유·우회/정지 경계표·대장 자가 점검표 8줄·FAQ, 캐러셀 10장) |
