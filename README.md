@@ -35,6 +35,7 @@
 | `posts/16-pdf-summary-check.html` | 16화 가이드 — AI 가정통신문·PDF 요약 10초, 부모가 꼭 확인해야 할 2가지 |
 | `posts/17-winter-vacation-plan.html` | 17화 가이드 — 겨울방학 생활계획표, 아이와 함께 AI로 3줄 짜는 법 |
 | `posts/18-ai-three-promises.html` | 18화 가이드 — 겨울방학 아이 AI 사용, 부모가 먼저 알려 둘 3가지 약속 |
+| `posts/19-christmas-zero-won-card.html` | 19화 가이드 — 크리스마스·연말, 아이와 AI로 0원 카드 만들기 |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `posts/p13-xma01-snowglobe-making.html` | AI 3D 제작기 — AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 (XMA01, 실측 69메시·4,167,038 tris) |
 | `about.html` | 소개 |

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-8227019945860258">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8227019945860258" crossorigin="anonymous"></script>
+  <title>크리스마스·연말, 아이와 AI로 0원 카드 만들기 (4컷 만화) | 하마의 AI 실전 노트</title>
+  <meta name="description" content="크리스마스·연말 카드를 비싼 템플릿 없이 0원으로 만드는 3단계 — ① 아이에게 '제일 좋았던 한 순간' 묻기 ② 받는 분 말투(할머니·선생님·친구)로 짧게 바꾸기 ③ 같이 그리고 출력·전달하기. 4컷 만화와 복사용 프롬프트 3종, 30초 점검표를 정리했습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/19-christmas-zero-won-card.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="크리스마스·연말, 아이와 AI로 0원 카드 만들기">
+  <meta property="og:description" content="한 순간 → 받는 분 말투 → 같이 그리기 — 비싼 템플릿 없이 아이와 0원 카드를 만드는 3단계를 4컷 만화와 복사용 프롬프트 3종으로 정리했어요.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/19-christmas-zero-won-card.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/ep19-christmas-card-4panel-text.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="크리스마스·연말, 아이와 AI로 0원 카드 만들기">
+  <meta name="twitter:description" content="한 순간 → 받는 분 말투 → 같이 그리기 — 3단계 + 복사용 프롬프트 3종 + 30초 점검표">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/ep19-christmas-card-4panel-text.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "크리스마스·연말, 아이와 AI로 0원 카드 만들기",
+    "description": "크리스마스·연말 카드를 비싼 템플릿 없이 0원으로 만드는 3단계 — ① 아이에게 '제일 좋았던 한 순간' 묻기 ② 받는 분 말투(할머니·선생님·친구)로 짧게 바꾸기 ③ 같이 그리고 출력·전달하기. 4컷 만화와 복사용 프롬프트 3종, 30초 점검표를 정리했습니다.",
+    "image": "https://roshalde1567.github.io/assets/ep19-christmas-card-4panel-text.png",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/19-christmas-zero-won-card.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "크리스마스·연말, 아이와 AI로 0원 카드 만들기", "item": "https://roshalde1567.github.io/posts/19-christmas-zero-won-card.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "프린터가 없어요. 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "집에 있는 종이나 색지를 반으로 접어 직접 손으로 쓰는 카드로 만들면 됩니다. 완성한 카드는 폰으로 밝은 곳에서 사진을 찍어 카톡이나 문자로 보내도 좋고, 봉투에 넣어 직접 전해도 좋습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "아이가 글씨를 아직 잘 못 써요.",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아이가 직접 쓴 첫 문장 하나만 그대로 살리고 나머지는 부모가 같이 받아 적어도 괜찮습니다. 복사용 1번 프롬프트에 “초등 저학년이 그대로 따라 쓸 수 있게”라고 적었으니 문장 길이도 짧게 맞춰 줍니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI가 쓴 문장이 너무 어른 같아요.",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아이가 말한 낱말(“눈사람”, “김치전”)을 그대로 넣어 달라고 다시 부탁하세요. 마지막에는 아이가 자기 말로 한 줄만 고쳐 쓰면 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "할머니께는 어떤 말투가 좋을까요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "짧고 다정한 감사·안부 인사 2줄이면 충분합니다. “할머니, 올해 눈사람 많이 만들었어요”처럼 아이의 한 해를 한 줄 더하면 더 좋습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>크리스마스 0원 카드·AI</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">크리스마스 0원 카드·AI</span>
+            <time datetime="2026-12-25">2026. 12. 25.</time>
+            <span>읽는 시간 약 9분</span>
+          </div>
+          <h1>크리스마스·연말, 아이와 AI로 0원 카드 만들기</h1>
+          <p class="lead">
+            크리스마스·연말, 할머니·할아버지와 선생님, 친구에게 마음을 전할 카드를 비싼 템플릿 없이 0원으로 만들고 싶다면
+            <strong>① 아이에게 “제일 좋았던 한 순간” 묻기, ② 받는 분 말투로 짧게 바꾸기, ③ 같이 그리고 출력·전달하기</strong> —
+            이 3단계면 돼요.
+            저는 하마 아빠입니다.
+            크리스마스·연말에 아이와 AI로 0원 카드를 만드는 법을 4컷 만화로 담았습니다.<br>
+            복사용 프롬프트 3종과 30초 점검표도 함께 정리했어요.
+            <br><small>※ 이 글과 만화의 대화·예시는 설명을 위한 가상의 예시이며, 실제 경험·수치·효과를 보장하지 않습니다. 가족을 특정할 수 있는 정보(이름·학교·지역 등)는 담지 않았습니다.</small>
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+          <figure class="figure">
+            <img src="../assets/ep19-cover.png" width="800" height="500" alt="하마와 김양봇 19화 커버 카드. 크리스마스 0원 카드 — 한 순간 → 받는 분 말투 → 같이 그리기">
+            <figcaption>19화 커버 — 크리스마스 0원 카드</figcaption>
+          </figure>
+
+          <p>
+            크리스마스·연말, 할머니·할아버지와 선생님, 친구에게 마음을 전할 카드를 비싼 템플릿 없이 0원으로 만들고 싶다면
+            ① 아이에게 “제일 좋았던 한 순간” 묻기, ② 받는 분 말투로 짧게 바꾸기, ③ 같이 그리고 출력·전달하기 — 이 3단계면 돼요.
+            저는 하마 아빠입니다.
+            이번 19화는 크리스마스·연말에 아이와 AI로 0원 카드를 만드는 법을 4컷 만화로 담았어요.
+            (이 글의 예시는 설명을 위한 가상의 예시입니다.)
+          </p>
+
+          <p><strong>아이와 AI로 0원 카드 3단계 공식</strong> (가상 예시입니다.)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">아이에게 물을 말 (가상)</th>
+                  <th scope="col">AI에게 맡기는 일</th>
+                  <th scope="col">부모가 같이 할 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>① 한 순간 묻기</strong></td>
+                  <td>“할머니와 어떤 순간이 제일 좋았어?”</td>
+                  <td>아이가 말한 순간을 카드 문장 2~3줄로</td>
+                  <td>아이가 말한 낱말 그대로 적어 두기</td>
+                </tr>
+                <tr>
+                  <td><strong>② 받는 분 말투로</strong></td>
+                  <td>“누구에게 보낼까? 할머니·선생님·친구”</td>
+                  <td>받는 분 말투와 길이로 다듬기</td>
+                  <td>이름·날짜를 지어내지 않았나 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>③ 같이 그리고 출력</strong></td>
+                  <td>“여기 같이 그릴 거 뭐가 좋아?”</td>
+                  <td>손그림 힌트 3개와 장식 2개</td>
+                  <td>아이가 직접 그리고 스티커·사진 붙이기</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure">
+            <img src="../assets/ep19-summary.png" width="800" height="688" alt="요약 카드. 1. 크리스마스·연말 카드, 비싼 템플릿 대신 0원 카드 2. 아이에게 한 순간 묻기 — '어떤 순간이 제일 좋았어?' 3. 받는 분 말투로 바꾸기 — 할머니·할아버지 / 선생님 / 친구 4. 같이 그리고 출력 — 손그림 스티커·사진 한 장 더하면 완성" loading="lazy">
+            <figcaption>바쁘시면 여기까지만 — 핵심 요약</figcaption>
+          </figure>
+
+          <h2>1) 왜 ‘비싼 템플릿’보다 ‘아이의 한 순간’일까</h2>
+          <p>
+            저는 3D 아티스트로 일하면서 단순한 모델 하나도 조명과 구도, 카메라 각도 하나에 따라 전혀 다른 선물처럼 보이게 바뀌는 걸 자주 봐요.
+            카드도 같아요.
+            누구에게나 똑같은 비싼 템플릿을 고르는 대신, 받는 사람과 함께한 한 순간을 적으면 평범한 종이 한 장이 그 사람만의 카드가 돼요.
+            그 순간을 제일 잘 아는 사람은 바로 우리 아이예요.
+            부모가 예쁜 문구를 대신 찾아 주는 것보다, 아이에게 “어떤 순간이 제일 좋았어?”라고 먼저 물어보는 것에서 카드가 시작돼요.
+          </p>
+
+          <figure class="figure">
+            <img src="../assets/ep19-christmas-card-4panel-text.png" width="1152" height="1440" alt="4컷 만화. 1컷: 트리와 눈 내리는 창가 식탁에서 휴대폰으로 비싼 카드 템플릿을 보며 머리를 긁적이는 하마 아빠가 '카드 하나에 이 가격이라고?'라고 하고, 빈 카드만 앞에 두고 턱을 괸 아이가 '빈 카드만 보면 막막해…'라고 말한다. 2컷: 몸을 기울여 아이에게 묻는 하마 아빠 '할머니와 어떤 순간이 좋았어?'에 두 손을 펼쳐 신나게 답하는 아이 '눈사람 같이 만든 날!' — 아이 머리 위 생각 구름에는 할머니와 함께 눈사람을 만드는 장면이 떠오른다. 3컷: 휴대폰 위로 반짝이는 카드 홀로그램을 띄우며 'AI로 짧은 카드 문장으로!' 하는 엄마와 '할머니 말투로 바꿔 봐요!' 하는 김양봇, 손가락으로 홀로그램을 가리키는 아이. 4컷: 식탁에 둘러앉아 색연필로 카드에 눈사람과 하트를 그리는 아이와 가족, 완성한 카드를 든 엄마, 옆에서 같이 그리는 하마 아빠 '출력해서 같이 보내자!', 체크 표시를 띄운 김양봇 '정리: 한 순간 → 말투 → 같이 그리기!'" loading="lazy">
+            <figcaption>19화 4컷 만화 — 크리스마스·연말, 아이와 AI로 0원 카드 만들기 (가상 예시)</figcaption>
+          </figure>
+
+          <p>
+            이번 4컷 만화 19화는 트리와 눈 내리는 창가 식탁에서 시작합니다.
+            휴대폰으로 비싼 카드 템플릿을 보며 머리를 긁적이는 하마 아빠가 “카드 하나에 이 가격이라고?”라고 하고, 빈 카드만 앞에 두고 턱을 괸 아이가 “빈 카드만 보면 막막해…”라고 말해요.
+            그러자 몸을 기울여 아이에게 “할머니와 어떤 순간이 좋았어?”라고 묻고, 아이가 두 손을 펼쳐 신나게 “눈사람 같이 만든 날!”이라고 답합니다.
+            아이 머리 위 생각 구름에는 할머니와 함께 눈사람을 만드는 장면이 떠올라요.
+            다음 컷에서는 휴대폰 위로 반짝이는 카드 홀로그램을 띄우며 엄마가 “AI로 짧은 카드 문장으로!”라고 하고, 김양봇이 “할머니 말투로 바꿔 봐요!”라고 말해요.
+            마지막 컷에서는 식탁에 둘러앉아 색연필로 카드에 눈사람과 하트를 그리는 아이와 가족, 완성한 카드를 든 엄마, 옆에서 같이 그리는 하마 아빠가 “출력해서 같이 보내자!”라고 말하고, 체크 표시를 띄운 김양봇이 “정리: 한 순간 → 말투 → 같이 그리기!”라고 맺습니다.
+          </p>
+          <p>
+            <strong>여러분 집은 연말·크리스마스 카드를 어떻게 보내시나요? ‘손글씨로 직접 vs 카톡·사진 카드로’ — 우리 집 방식이 궁금해요!</strong>
+          </p>
+
+          <h2>2) ① 아이에게 ‘제일 좋았던 한 순간’ 묻기 — 한 줄이면 충분해요</h2>
+          <p>
+            카드를 앞에 두고 “무슨 말을 쓸까?”부터 고민하면 아이도 부모도 금방 막혀요.
+            순서를 바꿔서, 먼저 받는 분을 한 명 정하고 아이에게 그 사람과의 좋았던 순간 하나만 물어봐요.
+            (가상 예시) “할머니와 어떤 순간이 제일 좋았어?”라고 물으면 아이는 “눈사람 같이 만든 날!”, “김치전 부쳐 주신 날!”처럼 자기 말로 답해요.
+            그 낱말을 그대로 받아 적는 게 첫 번째 단계예요.
+            잘 쓴 문장을 만들려고 하지 말고, 아이가 실제로 쓴 말 한 조각을 그대로 살려 두세요.
+            이 한 조각이 카드의 씨앗이에요.
+          </p>
+
+          <h2>3) ② 받는 분 말투로 짧게 바꾸기 — 할머니·할아버지 / 선생님 / 친구</h2>
+          <p>
+            같은 순간도 받는 분에 따라 말투가 달라요.
+            아이가 말한 한 순간을 AI에 넣고, 받는 분의 말투로 짧은 인사 문장 2~3줄로 바꿔 달라고 해요.
+            (가상 예시) 할머니·할아버지께는 “할머니, 올해 눈사람 같이 만들어서 정말 좋았어요. 따뜻한 겨울 보내세요!”처럼 다정하고 살뜰하게,
+            선생님께는 “선생님, 칭찬해 주신 날 잊지 않을게요. 새해 복 많이 받으세요!”처럼 공손하고 짧게,
+            친구에게는 “크리스마스 때 같이 눈사람 만들자!”처럼 편하고 재밌게 바꾸면 돼요.
+            이때 AI가 모르는 이름·날짜·사건은 지어내지 말고 빈칸으로 남기라고 꼭 적어 주세요.
+            (가상 예시) 아이 이름도 “아이”라고만 적고, 받는 분의 이름은 부모가 나중에 직접 써 넣어요.
+          </p>
+
+          <h2>4) ③ 같이 그리고 출력·전달하기 — 0원으로 끝내는 재료</h2>
+          <p>
+            문장이 정해지면 카드는 종이 한 장이면 충분해요.
+            집에 있는 A4 종이나 색지를 반으로 접고, 아이가 색연필로 카드 문장에 어울리는 그림(눈사람, 하트, 별)을 그려요.
+            복사용 3번 프롬프트에 문장을 넣으면 아이가 따라 그리기 쉬운 손그림 아이디어 3개와 여백 장식 2개를 알려 줘요.
+            (가상 예시) 아이가 눈사람을 그리면 거기에 집에 있던 스티커나 가족사진 한 장을 붙여 완성해요.
+            프린터가 있으면 AI 문장을 예쁜 글씨로 출력해 붙이고, 없으면 아이가 직접 써서 접어도 돼요.
+            완성한 카드는 폰으로 밝은 곳에서 사진을 찍어 카톡·문자로 보내거나, 봉투에 넣어 직접 전해도 좋아요.
+            카드 값 0원, 재료비 0원이에요.
+          </p>
+
+          <h2>5) 0원 카드가 오래 남는 마무리 — 이름·날짜·서명</h2>
+          <p>
+            카드가 완성되면 받는 분 이름과 보내는 사람 이름, 날짜를 부모가 함께 확인해요.
+            아이가 자기 이름 옆에 한 줄 서명을 직접 쓰게 해 주세요.
+            AI가 만든 문장에서 어색한 부분은 아이가 자기 말로 한 줄만 고쳐 보는 것도 좋아요.
+            카드를 만드는 30분 동안 아이는 받는 사람을 떠올리고, 부모는 아이가 어떤 순간을 기억하는지 알게 돼요.
+            크리스마스·연말에 딱 한 장만 만들어도 충분해요.
+            한 사람에게 보낼 카드 한 장이, 방학 내내 “다음엔 누구에게 보낼까?” 하는 놀이로 이어져요.
+          </p>
+
+          <h2>6) 비싼 템플릿 vs 아이와 0원 카드</h2>
+          <p>아래 표는 가상 예시를 바탕으로 한 정리입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">비싼 템플릿을 샀을 때 (가상)</th>
+                  <th scope="col">아이와 0원 카드 (가상)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>비용</strong></td>
+                  <td>카드 1장·세트 가격 (가상)</td>
+                  <td>집에 있는 종이·색연필 (0원)</td>
+                </tr>
+                <tr>
+                  <td><strong>내용</strong></td>
+                  <td>누구에게나 같은 예쁜 문구</td>
+                  <td>받는 분과의 실제 추억 한 줄</td>
+                </tr>
+                <tr>
+                  <td><strong>준비</strong></td>
+                  <td>결제하고 출력·배송 기다림</td>
+                  <td>30분이면 손에</td>
+                </tr>
+                <tr>
+                  <td><strong>마음</strong></td>
+                  <td>“이걸로 됐다” 하고 끝</td>
+                  <td>“이건 우리 할머니 얘기다”</td>
+                </tr>
+                <tr>
+                  <td><strong>아이</strong></td>
+                  <td>옆에서 구경만 함</td>
+                  <td>묻고, 쓰고, 그림</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>7) 4그룹별 받는 분과 말투 예시</h2>
+          <p>같은 0원 카드도 누구에게 보내느냐에 따라 이렇게 바뀝니다. (가상 예시입니다.)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">대상</th>
+                  <th scope="col">누구에게 (예시)</th>
+                  <th scope="col">말투·내용 팁 (예시)</th>
+                  <th scope="col">같이 넣으면 좋은 것 (예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>초등 부모</strong></td>
+                  <td>할머니·할아버지</td>
+                  <td>다정하고 살뜰하게, 감사·안부 2줄</td>
+                  <td>아이 손그림·가족사진 한 장</td>
+                </tr>
+                <tr>
+                  <td><strong>선생님·강사</strong></td>
+                  <td>담임·학원 선생님</td>
+                  <td>공손하게, 칭찬받았던 순간 한 줄</td>
+                  <td>아이가 직접 만든 작은 스티커</td>
+                </tr>
+                <tr>
+                  <td><strong>AI 서툰 어른</strong></td>
+                  <td>부모·친구·동료</td>
+                  <td>짧고 편하게, 새해 인사 한 줄</td>
+                  <td>폰으로 찍은 카드 사진</td>
+                </tr>
+                <tr>
+                  <td><strong>조부모</strong></td>
+                  <td>손주에게</td>
+                  <td>손주 이름 불러 주고, 올해 컸다는 말</td>
+                  <td>손글씨로 쓴 한 줄</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>8) 복사해서 바로 쓰는 프롬프트 3종</h2>
+          <p>대괄호 [ ] 안만 내 상황으로 바꿔 넣으세요. 없는 경험·수치·효과는 만들지 않기.</p>
+
+          <figure class="figure">
+            <img src="../assets/ep19-prompt.png" width="800" height="1374" alt="복사용 프롬프트 카드. 복사용 1 — 아이의 한 순간을 카드 문장으로. 복사용 2 — 같은 순간을 세 사람 말투로 나눠 쓰기. 복사용 3 — 카드에 함께 그릴 그림 힌트 받기." loading="lazy">
+            <figcaption>복사용 프롬프트 카드 — 대괄호 [ ] 안만 바꿔 넣으세요</figcaption>
+          </figure>
+
+          <h3>복사용 1 — 아이의 한 순간을 카드 문장으로</h3>
+          <div class="prompt">
+            <span class="label">아이의 한 순간을 카드 문장으로</span>너는 초등 아이가 만드는 0원 손편지 카드 문장을 돕는 도우미야.
+받는 분: [할머니·할아버지 / 선생님 / 친구]
+아이가 말한 좋았던 순간: [예: 할머니랑 눈사람 만든 날]
+① 이 순간을 받는 분의 말투에 맞는 짧은 인사 문장 2~3줄로 다듬어 줘 (초등 저학년이 그대로 따라 쓸 수 있게 쉬운 말로)
+② 아이가 직접 쓴 첫 문장 1개는 그대로 살려 줘
+③ 없는 경험·날짜·이름은 지어내지 말고, 모르는 곳은 빈칸으로 남겨 줘</div>
+
+          <h3>복사용 2 — 같은 순간을 세 사람 말투로 나눠 쓰기</h3>
+          <div class="prompt">
+            <span class="label">같은 순간을 세 사람 말투로 나눠 쓰기</span>같은 순간을 세 사람에게 보낼 카드 문장으로 각각 바꿔 줘.
+좋았던 순간: [예: 선생님께 칭찬받은 날]
+① 할머니·할아버지께: 다정하고 살뜰한 말투 2줄
+② 선생님께: 공손하고 짧은 감사 인사 2줄
+③ 친구에게: 재밌고 편한 말투 1~2줄
+각 문장은 초등 아이가 손으로 따라 쓸 수 있게 짧고 쉽게 써 줘. 날짜·사실은 지어내지 마</div>
+
+          <h3>복사용 3 — 카드에 함께 그릴 그림 힌트 받기</h3>
+          <div class="prompt">
+            <span class="label">카드에 함께 그릴 그림 힌트 받기</span>아이와 0원 손편지 카드를 함께 만들 거야.
+받는 분: [할머니·할아버지 / 선생님 / 친구]
+카드 문장: [위에서 고른 문장]
+① 이 문장에 어울리는 간단한 손그림 아이디어 3개를 아이가 따라 그리기 쉬운 도형으로 알려 줘
+② 여백에 그릴 작은 장식 2개와 짧은 한 줄 팁
+③ 프린터가 없으면 종이에 직접 써서 접어 보내는 방법도 알려 줘</div>
+
+          <h2>9) 0원 카드 30초 점검 — 이 5가지만 보세요</h2>
+          <figure class="figure">
+            <img src="../assets/ep19-checklist.png" width="800" height="778" alt="0원 카드 30초 점검 체크리스트 카드. 받는 분을 한 명 먼저 정했나요? 아이에게 '제일 좋았던 순간'을 직접 물어봤나요? 받는 분 말투(할머니·선생님·친구)에 맞게 짧게 다듬었나요? AI가 모르는 이름·날짜는 지어내지 않고 빈칸으로 두었나요? 아이 손그림·스티커·사진 한 장을 더해 같이 마무리했나요?" loading="lazy">
+            <figcaption>0원 카드 30초 점검 카드</figcaption>
+          </figure>
+          <ul class="checklist">
+            <li>받는 분을 한 명 먼저 정했나요?</li>
+            <li>아이에게 ‘제일 좋았던 순간’을 직접 물어봤나요?</li>
+            <li>받는 분 말투(할머니·선생님·친구)에 맞게 짧게 다듬었나요?</li>
+            <li>AI가 모르는 이름·날짜는 지어내지 않고 빈칸으로 두었나요?</li>
+            <li>아이 손그림·스티커·사진 한 장을 더해 같이 마무리했나요?</li>
+          </ul>
+
+          <h2>10) 3D 아티스트가 ‘한 순간’을 먼저 고르는 이유</h2>
+          <p>
+            저는 3D 아티스트로 일하면서 AI(Meshy)로 만든 3D 에셋을 직접 다듬어 미리캔버스·어도비 스톡·itch.io 같은 플랫폼에 올리고 있습니다.
+            단순한 모델도 조명과 구도 하나에 선물처럼 바뀌듯, 평범한 종이 카드도 아이의 한 순간 한 줄이 들어가면 그 사람만의 카드가 돼요.
+            AI는 문장을 다듬는 도구일 뿐, 어떤 순간을 담을지는 아이와 부모가 정하면 돼요.
+          </p>
+
+          <h2>11) 꼭 지켜 주세요 — 세 가지</h2>
+          <ul class="checklist">
+            <li>첫 두 줄에 오늘 할 말을 먼저 쓰기 (돌려 말하지 않기)</li>
+            <li>내가 직접 본 것만 쓰고, 없는 경험·수치·효과는 만들지 않기 — 모르는 건 빈칸으로 두기</li>
+            <li>아이 이름·학교·반·연락처와 받는 분의 주소 등 개인정보는 넣지 않기</li>
+          </ul>
+
+          <h2>12) 오늘 바로 해 볼 한 가지</h2>
+          <p>
+            저녁 식탁에서 아이에게 “크리스마스 카드에 어떤 순간을 담을까?” 하고 물어보고, 아이가 답한 한마디를 복사용 1번 프롬프트에 넣어 보세요.
+            문장이 나오면 종이 한 장에 같이 써 내려가면 돼요.
+          </p>
+          <div class="note">
+            <strong>하마 아빠의 한 줄</strong>
+            “한 순간 → 받는 분 말투 → 같이 그리기!”
+          </div>
+          <p>
+            <strong>댓글로 알려 주세요</strong> — 우리 집은 연말·크리스마스 카드를 어떻게 보내시나요? ‘손글씨로 직접 vs 카톡·사진 카드로’ 하나만 댓글로 남겨 주세요!
+          </p>
+          <p>
+            필요할 때 다시 보기 좋게 저장(스크랩)해 두세요.
+          </p>
+          <p>
+            다음 20화는 ‘새해 전날, 가족이 함께 쓰는 올해 잘한 일 3가지 AI 회고’입니다. 기대해 주세요.
+          </p>
+
+          <h2>13) 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>프린터가 없어요. 어떻게 하나요?</summary>
+              <p>집에 있는 종이나 색지를 반으로 접어 직접 손으로 쓰는 카드로 만들면 됩니다. 완성한 카드는 폰으로 밝은 곳에서 사진을 찍어 카톡이나 문자로 보내도 좋고, 봉투에 넣어 직접 전해도 좋습니다.</p>
+            </details>
+            <details>
+              <summary>아이가 글씨를 아직 잘 못 써요.</summary>
+              <p>아이가 직접 쓴 첫 문장 하나만 그대로 살리고 나머지는 부모가 같이 받아 적어도 괜찮습니다. 복사용 1번 프롬프트에 “초등 저학년이 그대로 따라 쓸 수 있게”라고 적었으니 문장 길이도 짧게 맞춰 줍니다.</p>
+            </details>
+            <details>
+              <summary>AI가 쓴 문장이 너무 어른 같아요.</summary>
+              <p>아이가 말한 낱말(“눈사람”, “김치전”)을 그대로 넣어 달라고 다시 부탁하세요. 마지막에는 아이가 자기 말로 한 줄만 고쳐 쓰면 됩니다.</p>
+            </details>
+            <details>
+              <summary>할머니께는 어떤 말투가 좋을까요?</summary>
+              <p>짧고 다정한 감사·안부 인사 2줄이면 충분합니다. “할머니, 올해 눈사람 많이 만들었어요”처럼 아이의 한 해를 한 줄 더하면 더 좋습니다.</p>
+            </details>
+          </div>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="18-ai-three-promises.html">겨울방학 아이 AI 사용, 부모가 먼저 알려 둘 3가지 약속 →</a>
+          </div>
+
+          <div class="related-links">
+            <p>다른 채널에서도 만날 수 있어요</p>
+            <ul>
+              <li>📸 인스타그램 <a href="https://www.instagram.com/p/DhWlPgSh38a/" rel="noopener">4컷 만화 19화 보기 (@eunyu.notes)</a></li>
+              <li>🧵 스레드 <a href="https://www.threads.com/@eunyu.notes/post/DhWlmhtGzlc" rel="noopener">4컷 만화 19화 보기 (@eunyu.notes)</a></li>
+              <li>📗 네이버 블로그 <a href="https://blog.naver.com/hama2026-" rel="noopener">하마와 김양봇 네이버 블로그 (blog.naver.com/hama2026-)</a></li>
+            </ul>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구의 도움을 받아 작성·정리했습니다. 등장하는 인물과 대화, 예시는 설명을 위한 가상의 예시이며 실제 경험·수치·효과를 보장하지 않습니다. 이 글은 특정 논문·통계를 인용하지 않았습니다. 도움이 됐다면 문의·정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
