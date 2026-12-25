@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-8227019945860258">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8227019945860258" crossorigin="anonymous"></script>
+  <title>AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 &amp; 롤백 공식: ‘하지 마’ 대신 이유·목적을 붙이는 법 | 하마의 AI 실전 노트</title>
+  <meta name="description" content="AI 팀에 ‘하지 마’ 대신 「상황 → 실제 행동 → 이유·목적」을 붙이고, 행동 단위로 채점하는 코칭 로그(1회차 PASS 1·보완 3·FAIL→시정 1 → 2회차 PASS 4·보완 1·FAIL 0)와 Git 기준선 태그로 되돌리는 롤백 공식을 실제 기록과 복사용 템플릿으로 정리했습니다.">
+  <link rel="canonical" href="https://roshalde1567.github.io/posts/ai-office-02-coaching-rollback.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:site_name" content="하마의 AI 실전 노트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 &amp; 롤백 공식">
+  <meta property="og:description" content="‘하지 마’ 목록 대신 「상황 → 실제 행동 → 이유·목적」. 행동 단위 코칭 로그 1회차→2회차 기록과, 바보가 되면 되돌리는 Git 기준선 태그 롤백 공식.">
+  <meta property="og:url" content="https://roshalde1567.github.io/posts/ai-office-02-coaching-rollback.html">
+  <meta property="og:image" content="https://roshalde1567.github.io/assets/ai-office-02-01.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 &amp; 롤백 공식">
+  <meta name="twitter:description" content="‘하지 마’ 대신 「상황 → 실제 행동 → 이유·목적」 · 코칭 로그 1→2회차 · 기준선 태그 롤백">
+  <meta name="twitter:image" content="https://roshalde1567.github.io/assets/ai-office-02-01.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 & 롤백 공식",
+    "description": "AI 팀에 ‘하지 마’ 대신 「상황 → 실제 행동 → 이유·목적」을 붙이고, 행동 단위로 채점하는 코칭 로그(1회차 PASS 1·보완 3·FAIL→시정 1 → 2회차 PASS 4·보완 1·FAIL 0)와 Git 기준선 태그로 되돌리는 롤백 공식을 실제 기록과 복사용 템플릿으로 정리했습니다.",
+    "image": "https://roshalde1567.github.io/assets/ai-office-02-01.png",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "하마" },
+    "publisher": { "@type": "Organization", "name": "하마의 AI 실전 노트" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://roshalde1567.github.io/posts/ai-office-02-coaching-rollback.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://roshalde1567.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 & 롤백 공식", "item": "https://roshalde1567.github.io/posts/ai-office-02-coaching-rollback.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "「상황 → 행동 → 이유·목적」은 모든 규칙에 다 써야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 처음에는 자주 반복되는 실수 5~7개만 이 형식으로 써도 충분합니다. 요령은 규칙마다 ‘왜 이렇게 하는지’를 한 문장으로 붙이는 것입니다. 이유가 적히지 않은 규칙은 AI가 어느 선까지 가도 되는지 매번 되묻거나 지어내게 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "코칭 로그는 얼마나 자주, 어떤 단위로 남기나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "행동 하나당 한 행입니다. 일이 끝날 때마다 또는 하루 마감 때 회차를 덧붙입니다. 지난 회차는 고치지 않고 새 회차만 쌓습니다. 각 행에는 시각·담당·근거·실제 행동·판정·‘다음엔 이렇게(이유·목적 포함)’가 들어갑니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PASS·보완·FAIL은 누가 정하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "행동을 지시한 담당이나 최종 조율 담당이 파일·커밋·코멘트 같은 근거와 함께 정합니다. 결과가 좋아도 신호·절차가 빠지면 보완으로 따로 판정합니다. 확인하지 못한 것은 판정 근거로 쓰지 않고 ‘미확인’이라 적습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Git 기준선 태그는 꼭 써야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "규칙을 크게 바꿀 때만 쓰면 됩니다. 바꾸기 전에 git tag playbook-v1.0-baseline처럼 그 시점을 태그로 찍어 두고, 코칭이 팀을 오히려 망치면 git checkout <태그> -- <파일> 한 줄로 되돌립니다. 작은 누적은 태그 없이 커밋만 남깁니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 방법을 쓰려면 유료 도구가 필요한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 무료 저장소 계정과 텍스트 파일, 기본 터미널 명령어(git)만으로 시작할 수 있습니다. 이 글의 기록도 별도 유료 도구나 추가 결제 없이 굴린 것만 다뤘습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">🦛</span>
+        <span class="brand-text">하마의 AI 실전 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#posts">전체 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a> › <span>AI 사무실 운영기</span>
+          </nav>
+          <div class="post-meta">
+            <span class="tag">AI 사무실 운영기</span>
+            <time datetime="2026-12-25">2026. 12. 25.</time>
+            <span>읽는 시간 약 10분</span>
+          </div>
+          <h1>AI 사무실 2편 — AI를 바보 만들지 않는 코칭 로그 &amp; 롤백 공식</h1>
+          <p class="lead">
+            “하지 마” 목록만 주면 AI는 왜 그런지 몰라 매번 되묻고, 규칙 밖의 상황은 지어냅니다.
+            모든 규칙을 <strong>「상황 → 실제 행동 → 이유·목적」</strong> 세 칸으로 다시 쓰고,
+            행동을 회차별로 채점하는 <strong>코칭 로그</strong>와, 코칭이 팀을 망치면 되돌리는
+            <strong>Git 기준선 태그</strong>까지 — 실제 1회차→2회차 기록 그대로 적었습니다.
+            <br><small>※ 이 글은 4개 AI와 함께 실제로 일하면서 겪은 기록을 바탕으로 썼습니다. 본문에 나오는 예시 문장·표·복사용 템플릿은 설명을 위한 예시이며, 특정 성과나 시간 단축을 보장하지 않습니다. ‘천재’, ‘바보’ 같은 표현도 비유일 뿐입니다.</small>
+          </p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="post-body">
+          <figure class="figure">
+            <img src="../assets/ai-office-02-01.png" width="1080" height="1350" alt="AI 사무실 운영기 2편 커버 — AI 코칭, 잘못하면 바보 됩니다. 천재 만드는 롤백 공식. 3파트 규칙 · 1→2회차 코칭 로그 · 기준선 태그 1줄">
+            <figcaption>「AI 사무실 운영기」 2편 커버</figcaption>
+          </figure>
+
+          <p>
+            <a href="ai-office-01-why-failed.html">1편</a>에서는 “AI 사무실”을 만들고 역할만 나눴다가 사람이 다시 복붙 중개자가 된
+            3가지 이유와, 실제로 고친 교정 장치 4가지(허브 1개·역할 라벨·SHA-256 해시 대조·이유가 붙은 플레이북)를 다뤘습니다.
+            이번 2편은 그중 <strong>규칙표(플레이북)</strong>를 깊게 파고듭니다.
+            “하지 마” 목록을 <strong>「상황 → 실제 행동 → 이유·목적」</strong>으로 다시 쓰면 AI가 어떻게 달라지는지,
+            그리고 좋아졌는지 나빠졌는지를 감이 아니라 <strong>코칭 로그</strong>로 재는 법,
+            코칭이 오히려 팀을 망쳤을 때 <strong>기준선 태그</strong>로 되돌리는 롤백 공식을 정리했습니다.
+          </p>
+          <p>먼저 결론부터 적겠습니다.</p>
+          <ul class="checklist">
+            <li>“하지 마” 목록만 주면 AI는 <strong>왜 그런지 몰라</strong> 매번 되묻거나 규칙 밖의 일을 지어냅니다.</li>
+            <li>규칙은 금지 목록이 아니라 <strong>「상황 → 실제 행동 → 이유·목적」</strong> 세 칸으로 씁니다.</li>
+            <li>행동 하나하나를 <strong>PASS·보완·FAIL</strong>로 채점하고, 판정마다 <strong>“다음엔 이렇게 + 왜”</strong>를 붙입니다.</li>
+            <li>규칙을 크게 바꾸기 전에 <strong>Git 태그로 기준선</strong>을 찍어 두고, 안 좋으면 되돌립니다.</li>
+          </ul>
+
+          <h2>1) ‘하지 마’ 목록은 왜 AI를 바보로 만드는가</h2>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-02.png" width="1080" height="1350" alt="카드 2 — ‘하지 마’만 있으면 AI는 바보가 된다. BEFORE는 금지 목록만, AFTER는 이유·목적까지 붙인 규칙." loading="lazy">
+            <figcaption>‘하지 마’만 있으면 AI는 바보가 된다 — BEFORE → AFTER</figcaption>
+          </figure>
+          <p>
+            처음에는 규칙을 금지 목록으로 적었습니다. “결제하지 마”, “승인 없이 공개하지 마”, “다른 사람 파일 덮어쓰지 마”.
+            그런데 AI들은 왜 그런지 모르니 어느 선까지 가도 되는지 매번 되물었고,
+            규칙에 없는 상황은 지어내거나 우선순위를 자기 마음대로 정했습니다.
+            지시가 결과만 있으면 기계적으로 처리하고, 일이 여러 개면 우선순위를 스스로 정했습니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">적어 둔 내용</th>
+                  <th scope="col">AI의 반응</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BEFORE — 금지 목록만</strong></td>
+                  <td>“결제하지 마. 승인 없이 공개하지 마.”</td>
+                  <td>왜 그런지 몰라 <strong>매번 되묻기</strong> · 규칙 밖 <strong>지어내기</strong> · <strong>제멋대로 우선순위</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>AFTER — 이유·목적까지</strong></td>
+                  <td>“결제·과금은 사람이 승인하기 전에는 절대 하지 않는다. 왜냐하면 내가 쓴 돈은 되돌릴 수 없기 때문이다.”</td>
+                  <td>처음 보는 비슷한 상황에서도 <strong>같은 기준으로 스스로 판단</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            핵심은 <strong>금지 목록이 아니라 판단 기준</strong>을 주는 것입니다.
+            이유를 알면 AI는 규칙에 없는 상황에서도 같은 방향으로 판단합니다.
+            “하지 마”보다 “왜냐하면”이 있을 때 훨씬 안정적으로 움직였습니다.
+          </p>
+
+          <h2>2) 「상황 → 실제 행동 → 이유·목적」 3파트 프레임</h2>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-03.png" width="1080" height="1350" alt="카드 3 — 상황 → 실제 행동 → 이유·목적 플레이북. 세 칸 예시와 결제 앞에서의 예시." loading="lazy">
+            <figcaption>「상황 → 실제 행동 → 이유·목적」 플레이북</figcaption>
+          </figure>
+          <p>
+            그래서 모든 규칙을 세 칸으로 다시 썼습니다. <strong>상황</strong>에는 “지금 어떤 일이 벌어졌는지”,
+            <strong>실제 행동</strong>에는 “그래서 무엇을 하는지”, <strong>이유·목적</strong>에는 “왜 그렇게 결정했는지”를 적습니다.
+            결과만 지시하지 않고 이유까지 적으면, AI는 처음 보는 상황에서도 같은 기준으로 판단합니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">칸</th>
+                  <th scope="col">무엇을 적나</th>
+                  <th scope="col">예시 — 원본 먼저 확인</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>상황</strong></td>
+                  <td>지금 어떤 상황인가</td>
+                  <td>다른 AI가 “완료했다”고 보고하거나, 요약만 전달받았을 때</td>
+                </tr>
+                <tr>
+                  <td><strong>실제 행동</strong></td>
+                  <td>그래서 무엇을 하는가</td>
+                  <td>커밋·원장·인계 파일·열린 PR 코멘트·실제 URL을 직접 연다</td>
+                </tr>
+                <tr>
+                  <td><strong>이유·목적</strong></td>
+                  <td>왜 그렇게 하는가</td>
+                  <td>요약만 믿으면 이미 끝난 일을 또 시키거나, 틀린 상태로 발행해 시간을 두 번 쓴다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            이 형식으로 쓴 규칙 문서는 7개 절이 됐습니다 —
+            원본 먼저 확인 / 막히면 우회로부터 / 선을 넘지 않는 판별 / 신호 이중화 / 실물 실측 / 보고 형식 / 완료 전 자가 점검표.
+            눈여겨볼 점은 절마다 <strong>“상황 → 실제 행동 → 이유·목적”</strong> 순서가 똑같다는 것입니다.
+            예를 들어 결제 규칙은 이렇게 씁니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">결제 앞에서</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>상황</strong></td>
+                  <td>돈이 나가는 결정 앞에서</td>
+                </tr>
+                <tr>
+                  <td><strong>실제 행동</strong></td>
+                  <td>사람이 승인하기 전에는 절대 하지 않는다</td>
+                </tr>
+                <tr>
+                  <td><strong>이유·목적</strong></td>
+                  <td>내가 쓴 돈은 되돌릴 수 없기 때문이다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>막혔을 때 — ‘안 됩니다’에서 멈추지 말고, 선은 넘지 않는다</h3>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-04.png" width="1080" height="1350" alt="카드 4 — ‘안 됩니다’에서 멈추지 말고 선은 넘지 않는다. 우회해도 되는 것과 멈추고 보고하는 선, 막혔을 때 남기는 5요소." loading="lazy">
+            <figcaption>우회해도 되는 것 · 멈추고 보고하는 선 · 막혔을 때 남기는 5요소</figcaption>
+          </figure>
+          <p>
+            여기에 “막혔을 때” 규칙을 붙였습니다. 첫 방법이 막히면 <strong>0원·허용 범위 안에서 우회로를 1~2개 먼저 시도</strong>합니다.
+            다만 돈·계정·공개·품질 선에는 우회하지 않고 멈춰서 보고합니다.
+            “안 됩니다” 한 줄은 보고가 아닙니다. 막혔을 때는 <strong>5요소</strong>를 남깁니다 —
+            ① 막힌 단계 ② 증상 ③ 시도한 것과 결과 ④ 시도하지 않은 대안 ⑤ 필요한 조치 1개.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">우회해도 되는 것 (목적·권한이 그대로이고 비용·공개·민감정보가 늘지 않으면)</th>
+                  <th scope="col">멈추고 보고하는 선</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>편집 순서·삽입 방식을 바꾼다 (사진 1장씩 교차 삽입)</td>
+                  <td>유료 결제·과금·크레딧 충전</td>
+                </tr>
+                <tr>
+                  <td>무료 오픈소스로 형식을 바꾼다 (압축 해제 후 다시 열기)</td>
+                  <td>무료 한도·사용량을 넘기기 직전</td>
+                </tr>
+                <tr>
+                  <td>인계 형식을 바꾼다 (텍스트 대신 실제 파일)</td>
+                  <td>로그인·비밀번호·민감정보</td>
+                </tr>
+                <tr>
+                  <td>같은 권한 안에서 담당끼리 넘긴다</td>
+                  <td>승인 범위 밖의 공개·발행·메일</td>
+                </tr>
+                <tr>
+                  <td>—</td>
+                  <td>남의 파일 덮어쓰기, 원고에 없는 내용 창작</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3) 코칭 로그 — 행동 단위로 채점한다</h2>
+          <p>
+            규칙만 바꾸고 끝내면 안 됐습니다. 좋아졌는지는 감이 아니라 기록으로 재야 했습니다.
+            그래서 행동 하나하나를 <strong>PASS·보완·FAIL</strong> 세 등급으로 채점하는
+            <strong>코칭 로그</strong>를 만들었습니다. 비난용이 아니라,
+            “다음에 같은 상황이 오면 이렇게 하자”를 남기는 기록입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">등급</th>
+                  <th scope="col">뜻</th>
+                  <th scope="col">판단 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PASS</strong></td>
+                  <td>요청·규칙을 실제 행동에서 충족</td>
+                  <td>근거(파일·커밋·코멘트)로 확인 가능하고 추가 조치가 필요 없다. 결과물뿐 아니라 신호·기록·제약(0원·보류)까지 지켰을 때만.</td>
+                </tr>
+                <tr>
+                  <td><strong>보완</strong></td>
+                  <td>결과는 냈거나 진행했으나 절차·신호·기록·요구사항 일부가 빠짐</td>
+                  <td>다음 실행에서 고치면 회복된다. “다음엔 이렇게”에 구체 행동 1개와 이유를 반드시 적는다.</td>
+                </tr>
+                <tr>
+                  <td><strong>FAIL</strong></td>
+                  <td>요청·규칙을 놓쳐 사용자 중계·재작업·누락이 발생</td>
+                  <td>시정 커밋·확인 증거가 있을 때만 <strong>“FAIL → 시정 확인”</strong>으로 내린다. 시정 전에는 FAIL로 남긴다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>결과가 좋아도 신호·절차 누락은 별도 행으로 판정</strong>합니다.</li>
+            <li><strong>“말했다”(코멘트·보고)와 “됐다”(파일·커밋·원장 반영)를 구분</strong>합니다.</li>
+            <li>확인하지 못한 것은 판정 근거로 쓰지 않고 <strong>“미확인”</strong>이라 적습니다.</li>
+            <li>각 행에는 <strong>시각 · 담당 · 근거 · 실제 행동 · 판정 · 다음엔 이렇게(이유·목적 포함)</strong> 여섯 칸이 들어갑니다.</li>
+          </ul>
+
+          <h2>4) 실제 1회차 → 2회차 — 숫자로 본 변화</h2>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-05.png" width="1080" height="1350" alt="카드 5 — 코칭 로그 1회차 채점. PASS 1, 보완 3, FAIL→시정 1. 다섯 건의 실제 행동과 판정." loading="lazy">
+            <figcaption>1회차 채점 — PASS 1 · 보완 3 · FAIL→시정 확인 1</figcaption>
+          </figure>
+          <p>
+            어느 날 밤, 팀에서 실제로 벌어진 일 5건을 그날 바로 채점했습니다.
+            그리고 몇 시간 뒤, 같은 방식으로 5건을 다시 쟀습니다.
+            아래 수치는 모두 그날 밤 채점표에 남은 실제 건수입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">회차</th>
+                  <th scope="col">PASS</th>
+                  <th scope="col">보완</th>
+                  <th scope="col">FAIL</th>
+                  <th scope="col">메모</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1회차</strong> (하룻밤 사건 직후)</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>FAIL → 시정 확인 1</td>
+                  <td>규칙표(플레이북)를 등록하기 직전의 기록</td>
+                </tr>
+                <tr>
+                  <td><strong>2회차</strong> (몇 시간 뒤, 같은 날 밤)</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>보완 1건도 몇 분 안에 시정 완료</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>1회차 — 다섯 건을 행동 단위로 채점</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">담당</th>
+                  <th scope="col">실제 행동</th>
+                  <th scope="col">판정</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>검수</td>
+                  <td>다른 AI가 PR 코멘트로 남긴 요청을 약 65분 동안 아무도 보지 못했다. 발견 2분 만에 감시 범위를 넓히고 13분 만에 직접 확인했다.</td>
+                  <td><strong>FAIL → 시정 확인</strong></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>검수</td>
+                  <td>시안은 냈지만 그사이 갱신된 요청을 대조하지 못했다.</td>
+                  <td><strong>보완</strong></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>제작</td>
+                  <td>PR 코멘트로만 요청하고 받는 사람 라벨·인계 기록을 동반하지 않았다.</td>
+                  <td><strong>보완</strong></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>제작</td>
+                  <td>사용자 피드백 뒤 4분 만에 다음 버전, 12분 안에 3개 버전. 새 렌더 0·추가 크레딧 0, 한계를 먼저 밝혔다.</td>
+                  <td><strong>PASS</strong></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>제작·검수</td>
+                  <td>지시 원장의 확인 칸이 비어 있었다.</td>
+                  <td><strong>보완</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2회차 — 같은 방식으로 다시 잰다</h3>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-06.png" width="1080" height="1350" alt="카드 6 — 코칭 로그 2회차 채점. FAIL 0건, PASS 4건. 1회차와 2회차 비교." loading="lazy">
+            <figcaption>2회차 채점 — PASS 4 · 보완 1 · FAIL 0</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">담당</th>
+                  <th scope="col">실제 행동</th>
+                  <th scope="col">판정</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>검수</td>
+                  <td>PR 코멘트 감시가 실제로 작동 — 정정 지시를 1분 42초 만에 확인</td>
+                  <td><strong>PASS</strong> (1회차 FAIL 시정 확인)</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>제작</td>
+                  <td>원장 확인을 직접 기재하고, PR 코멘트와 main 커밋을 함께 남겼다</td>
+                  <td><strong>PASS</strong> (1회차 보완 시정 확인)</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>총괄·조율</td>
+                  <td>감시 스크립트에 PR 코멘트 감시를 추가 · 배정 4분 내 수락 → 18분 만에 납품</td>
+                  <td><strong>PASS</strong></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>발행</td>
+                  <td>예정대로 14화를 발행하고, 15화가 사진 배치에서 막혔을 때 상태·시도·필요한 도움을 그대로 보고</td>
+                  <td><strong>PASS</strong></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>제작</td>
+                  <td>원장 확인 칸 3건이 8~13시간째 공백</td>
+                  <td><strong>보완</strong> → 같은 날 밤 몇 분 만에 시정(경고 0건)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>1회차와 2회차 사이에 실제로 달라진 점은 세 가지였습니다.</p>
+          <ul>
+            <li><strong>감시 범위</strong> — 1회차 FAIL의 원인이던 감시 범위를 실제로 넓혀 놓친 코멘트를 잡아냈고, 감시 스크립트에도 코멘트 감시를 추가했습니다.</li>
+            <li><strong>원장 확인</strong> — “인계 파일·코멘트에만 쓰고 원장은 공백”이던 패턴을, 원장 본인 칸에 직접 기재하는 방식으로 바꿨습니다.</li>
+            <li><strong>신호 이중화·속도</strong> — 요청할 때 라벨과 인계를 함께 남기고, 사용자 호출 뒤 2분 내 초안·배정 4분 내 수락으로 반응했습니다.</li>
+          </ul>
+          <p>
+            아직 남은 것도 있습니다. 2회차 보완 1건의 시정이 다음 회차에서도 유지되는지, 1회차 PASS의 수치(새 렌더 0·추가 크레딧 0)를
+            다른 담당이 교차 확인했는지가 다음 회차의 확인 포인트입니다. 같은 실수를 다시 재는 것 — 그것이 개선의 증거입니다.
+          </p>
+
+          <h2>5) 롤백 공식 — 천재가 되면 쓰고, 바보가 되면 되돌린다</h2>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-07.png" width="1080" height="1350" alt="카드 7 — 리비전·롤백. 천재가 되면 쓰고 바보가 되면 되돌린다. git tag playbook-v1.0-baseline, git checkout 명령과 롤백 발동 기준 3가지." loading="lazy">
+            <figcaption>리비전·롤백 — 기준선 태그와 되돌리기 3단계</figcaption>
+          </figure>
+          <p>
+            코칭이 항상 팀을 낫게 만들지는 않습니다. 잘못 코칭하면 오히려 “바보”가 될 수도 있습니다.
+            그래서 규칙을 크게 바꾸기 전에 <strong>그 시점을 Git 태그로 박아 둡니다</strong>.
+            기준선이 있으면 “영 마음에 안 들면” 언제든 그 시점으로 되돌릴 수 있습니다.
+          </p>
+          <div class="prompt">
+            <span class="label">롤백 스타터 — 바보가 되면 되돌린다</span>git tag playbook-v1.0-baseline
+git checkout playbook-v1.0-baseline -- &lt;되돌릴 파일&gt;
+# 되돌린 뒤 커밋 → 원장 검사 exit 0 → main 푸시</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">롤백 발동 기준 — 하나라도 확인되면, 사용자 승인 후 되돌린다</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>같은 실수의 반복이 늘어날 때</td></tr>
+                <tr><td>불필요한 대기·중단이 늘어날 때</td></tr>
+                <tr><td>품질 하락이 연속 2회 이상 확인될 때</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>버전 규칙</strong> — 큰 방향 수정(채점 기준 변경·플레이북 절 추가/삭제·운영 규칙 변경)이면 문서 버전을 v1.1·v2.0으로 올리고, 그 시점에 태그 스냅샷을 저장합니다.</li>
+            <li><strong>작은 누적</strong> — 회차 표를 덧붙이는 정도는 태그 없이 커밋만 남깁니다.</li>
+            <li><strong>과거 이력 보존</strong> — 과거 회차의 판정 기록은 지우지 않습니다(감사 흔적). 되돌림은 규칙·기준 문서에만 적용합니다.</li>
+            <li><strong>롤백 기록</strong> — 되돌린 뒤에는 로그에 롤백 시각·대상 태그·사유·승인 근거를 1행 남기고, 롤백 전 상태는 새 태그로 보존합니다.</li>
+          </ul>
+          <p><strong>되돌릴 수 있어야 과감하게 바꿀 수 있습니다.</strong></p>
+
+          <h2>6) 누락 잡는 한 줄 체크</h2>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-08.png" width="1080" height="1350" alt="카드 8 — 누락은 확인 범위를 한 줄 넓히면 잡힌다. 허브 확인 3종, 보고에 미확인 요청 0건, 요청은 이중 신호, 상태 라벨." loading="lazy">
+            <figcaption>누락 방지 — 허브 확인 3종 · “미확인 요청 0건” · 신호 이중화</figcaption>
+          </figure>
+          <p>
+            1회차의 가장 큰 실수는 “요청이 약 65분 동안 아무도 못 본 것”이었습니다.
+            원인은 감시 범위가 파일(커밋·원장·인계)만이었고, 다른 AI가 남긴 <strong>열린 PR 코멘트</strong>를 보지 않은 것이었습니다.
+            고치는 방법은 두 가지였습니다.
+          </p>
+          <ul>
+            <li><strong>허브 확인 3종</strong> — ① main 최신 커밋 ② 열린 PR 목록 ③ 열린 PR·이슈의 새 코멘트(마지막 코멘트 시각까지). 파일만 보고 코멘트를 빼면 누락으로 봅니다.</li>
+            <li><strong>보고에 이 한 줄</strong> — “미확인 요청 0건”. 코멘트까지 봤다는 증거를 보고에 남깁니다.</li>
+            <li><strong>요청은 이중 신호</strong> — <code>to:{대상}</code> 라벨 또는 main 인계 1줄을 반드시 동반합니다. 한쪽만 보내면 받지 못한 것과 같습니다.</li>
+            <li><strong>상태 라벨</strong> — <code>ready → doing → done</code>. <code>done</code>은 보고·커밋·검증을 확인한 뒤에만 붙입니다.</li>
+            <li><strong>시작 전 인수 / 종료 후 인계</strong> — 인계 파일에 두 표시가 모두 있어야 작업 하나가 닫힙니다.</li>
+          </ul>
+
+          <h2>7) 오늘 바로 복사해서 쓰는 시작 세트</h2>
+          <h3>① 코칭 한 줄 — 표 한 행 양식</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">시각</th>
+                  <th scope="col">담당</th>
+                  <th scope="col">근거</th>
+                  <th scope="col">실제 행동</th>
+                  <th scope="col">판정</th>
+                  <th scope="col">다음엔 이렇게 (이유·목적 포함)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>예시</td>
+                  <td>제작</td>
+                  <td>커밋·보고</td>
+                  <td>확인 없이 수정본을 올림</td>
+                  <td>보완</td>
+                  <td>다음엔: 올리기 전에 원본과 대조하고, 보고에 파일 경로·수치를 적는다. 이유: “했다”는 말과 실제 파일은 다르다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>② 완료 전 10초 자가 점검표 8줄</h3>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-09.png" width="1080" height="1350" alt="카드 9 — 완료 전 10초 자가 점검표 8줄과 정직하게 아직 안 되는 것." loading="lazy">
+            <figcaption>완료 전 10초 자가 점검표 8줄</figcaption>
+          </figure>
+          <ul class="checklist">
+            <li><strong>원본 확인</strong> — 다른 AI 말만 옮기지 않고 파일·커밋·URL·코멘트를 직접 열었다</li>
+            <li><strong>우회 시도</strong> — 막힌 지점에서 0원·허용 범위 우회를 1~2개 시도했고, 안 되면 5요소(단계·증상·시도·대안·필요 조치)를 남겼다</li>
+            <li><strong>품질·사실 검증</strong> — 수치는 실측값만, 기준 미달이면 FIX로 돌려보냈다</li>
+            <li><strong>신호 이중화</strong> — 다른 담당에게 요청했다면 <code>to:{대상}</code> 라벨 또는 main 인계 1줄을 동반했다</li>
+            <li><strong>커밋 위생</strong> — <code>git pull --rebase</code> 후 첫 줄 <code>[담당자]</code>, 본인 파일만 <code>git add</code></li>
+            <li><strong>원장 검사</strong> — 원장 점검 스크립트 exit 0, 사용자 지시면 지시 원장에 등록·본인 확인</li>
+            <li><strong>보고</strong> — 결론 먼저 + 증거(커밋·URL·파일·수치) + 못 한 것·남은 리스크</li>
+            <li><strong>금지선</strong> — 결제·과금 0, 무료 한도 초과 전 보고, 민감정보 0, 승인 없는 외부 발행 0</li>
+          </ul>
+
+          <h2>8) 정직하게 — 아직 안 되는 것</h2>
+          <ul class="checklist">
+            <li>코칭 한 번으로 끝나지 않습니다. 같은 실수는 다시 나옵니다. 그래서 채점표를 매일 갱신합니다.</li>
+            <li>AI가 모든 것을 스스로 판단하지는 않습니다. 돈·공개·계정 앞에서는 여전히 사람이 승인하고, 롤백도 사용자 승인 후에만 합니다.</li>
+            <li>“천재”는 비유입니다. 이 장치의 목적은 적어도 코칭 때문에 팀이 “바보”가 되지 않게 기록하고 되돌리는 것입니다.</li>
+            <li>이 글의 1회차·2회차 수치는 그날 밤 채점표에 남은 5건씩의 실제 건수입니다. 매출·조회수·시간 단축에 대한 약속은 없습니다.</li>
+            <li>도구 이름과 화면은 바뀔 수 있습니다. 중요한 건 도구가 아니라 <strong>순서와 기록</strong>입니다.</li>
+          </ul>
+
+          <h2>9) 마치며 — 코칭의 목적은 ‘천재’가 아니라 ‘바보’를 막는 것</h2>
+          <p>
+            코칭의 목적은 AI를 “천재”로 만드는 게 아니라, 적어도 코칭 때문에 “바보”가 되지 않게 하는 것입니다.
+            이유가 붙은 규칙, 행동 단위의 채점, 되돌릴 수 있는 기준선 — 이 세 가지가
+            감이 아니라 기록으로 팀을 나아지게 했습니다.
+            1편에서 다룬 허브 1개·역할 라벨·해시 대조 위에 이 세 가지를 얹으면, AI 사무실은 신기한 장난감이 아니라 굴러가는 팀에 가까워집니다.
+          </p>
+          <div class="note">
+            <strong>한 줄 요약</strong>
+            “상황 → 실제 행동 → 이유·목적 · 행동 단위 코칭 로그 · git tag 기준선으로 되돌리기.”
+          </div>
+          <p>
+            <strong>댓글로 알려 주세요</strong> — 여러분의 AI 팀은 어느 대목에서 막히나요?
+            “① ‘하지 마’만 써서 AI가 되묻는다 / ② 막히면 ‘안 됩니다’에서 멈춘다 / ③ 누락이 반복된다 / ④ 코칭이 오히려 일을 망친 적 있다”
+            중 하나만 댓글로 남겨 주세요!
+          </p>
+          <figure class="figure">
+            <img src="../assets/ai-office-02-10.png" width="1080" height="1350" alt="카드 10 — 이 장만 캡처해서 쓰세요. 코칭 로그 & 롤백 스타터 한 장 요약: 3파트 규칙, 코칭 한 줄 양식, 1회차→2회차, 롤백 스타터, 10초 자가 점검 8줄." loading="lazy">
+            <figcaption>이 장만 캡처해서 쓰세요 — 코칭 로그 &amp; 롤백 스타터 한 장 요약</figcaption>
+          </figure>
+          <p>필요할 때 다시 보이게 저장(스크랩)해 두세요 📌</p>
+
+          <h2>10) 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>「상황 → 행동 → 이유·목적」은 모든 규칙에 다 써야 하나요?</summary>
+              <p>아니요. 처음에는 자주 반복되는 실수 5~7개만 이 형식으로 써도 충분합니다. 요령은 규칙마다 ‘왜 이렇게 하는지’를 한 문장으로 붙이는 것입니다. 이유가 적히지 않은 규칙은 AI가 어느 선까지 가도 되는지 매번 되묻거나 지어내게 됩니다.</p>
+            </details>
+            <details>
+              <summary>코칭 로그는 얼마나 자주, 어떤 단위로 남기나요?</summary>
+              <p>행동 하나당 한 행입니다. 일이 끝날 때마다 또는 하루 마감 때 회차를 덧붙입니다. 지난 회차는 고치지 않고 새 회차만 쌓습니다. 각 행에는 시각·담당·근거·실제 행동·판정·‘다음엔 이렇게(이유·목적 포함)’가 들어갑니다.</p>
+            </details>
+            <details>
+              <summary>PASS·보완·FAIL은 누가 정하나요?</summary>
+              <p>행동을 지시한 담당이나 최종 조율 담당이 파일·커밋·코멘트 같은 근거와 함께 정합니다. 결과가 좋아도 신호·절차가 빠지면 보완으로 따로 판정합니다. 확인하지 못한 것은 판정 근거로 쓰지 않고 ‘미확인’이라 적습니다.</p>
+            </details>
+            <details>
+              <summary>Git 기준선 태그는 꼭 써야 하나요?</summary>
+              <p>규칙을 크게 바꿀 때만 쓰면 됩니다. 바꾸기 전에 <code>git tag playbook-v1.0-baseline</code>처럼 그 시점을 태그로 찍어 두고, 코칭이 팀을 오히려 망치면 <code>git checkout &lt;태그&gt; -- &lt;파일&gt;</code> 한 줄로 되돌립니다. 작은 누적은 태그 없이 커밋만 남깁니다.</p>
+            </details>
+            <details>
+              <summary>이 방법을 쓰려면 유료 도구가 필요한가요?</summary>
+              <p>아닙니다. 무료 저장소 계정과 텍스트 파일, 기본 터미널 명령어(<code>git</code>)만으로 시작할 수 있습니다. 이 글의 기록도 별도 유료 도구나 추가 결제 없이 굴린 것만 다뤘습니다.</p>
+            </details>
+          </div>
+
+          <div class="next-post">
+            <p>함께 보면 좋은 글</p>
+            <a href="ai-office-01-why-failed.html">AI 사무실 1편 — AI 사무실 만들었다가 망한 3가지 이유 (4개 AI 팀 교정하고 굴린 실전 노하우) →</a>
+          </div>
+
+          <div class="related-links">
+            <p>다른 채널에서도 만날 수 있어요</p>
+            <ul>
+              <li>📗 네이버 블로그 <a href="https://blog.naver.com/hama2026-" rel="noopener">하마와 김양봇 네이버 블로그 (blog.naver.com/hama2026-)</a></li>
+            </ul>
+          </div>
+
+          <p class="post-footer-note">
+            이 글은 AI 도구의 도움을 받아 작성·정리했습니다. 등장하는 인물과 대화, 예시는 설명을 위한 예시이며 실제 경험·수치·효과를 보장하지 않습니다. 이 글은 특정 논문·통계를 인용하지 않았습니다. 도움이 됐다면 문의·정정은 <a href="../contact.html">문의 페이지</a>로 알려 주세요.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>하마의 AI 실전 노트</strong>
+        <p>초보·맘카페·선생님·직장인을 위한 쉬운 AI 활용 4컷 만화 &amp; 실전 가이드</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <a href="../about.html">소개</a> ·
+        <a href="../privacy.html">개인정보처리방침</a> ·
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="copy">© 2026 하마의 AI 실전 노트 · 문의: <a href="mailto:wgs18roshalde@gmail.com">wgs18roshalde@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
