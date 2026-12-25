@@ -38,6 +38,7 @@
 | `posts/19-christmas-zero-won-card.html` | 19화 가이드 — 크리스마스·연말, 아이와 AI로 0원 카드 만들기 |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `posts/p13-xma01-snowglobe-making.html` | AI 3D 제작기 — AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 (XMA01, 실측 69메시·4,167,038 tris) |
+| `posts/ai-office-01-why-failed.html` | AI 사무실 운영기 1편 — AI 사무실 만들었다가 망한 3가지 이유 (4개 AI 팀 교정·시작 세트 8줄·체크리스트·FAQ, 캐러셀 10장) |
 | `about.html` | 소개 |
 | `privacy.html` | 개인정보처리방침 (Google AdSense 쿠키 안내 포함) |
 | `contact.html` | 문의 (wgs18roshalde@gmail.com) |
