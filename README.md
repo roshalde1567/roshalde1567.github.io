@@ -42,6 +42,7 @@
 | `posts/ai-office-02-coaching-rollback.html` | AI 사무실 운영기 2편 — AI를 바보 만들지 않는 코칭 로그 & 롤백 공식 (상황→행동→이유 3파트·1→2회차 채점 로그·기준선 태그 롤백·자가 점검표 8줄·FAQ, 캐러셀 10장) |
 | `posts/ai-office-03-single-lead.html` | AI 사무실 운영기 3편 — 왜 대장은 딱 1명이어야 하나: 막힘없는 추진력과 브레이크를 동시에 쥐는 법 (5가지 이유·우회/정지 경계표·대장 자가 점검표 8줄·FAQ, 캐러셀 10장) |
 | `posts/ai-office-04-role-allocation.html` | AI 사무실 운영기 4편(4부작 완결) — 기본기는 똑같이, 강점은 다르게: 4개 AI에게 딱 맞는 롤 배분하는 법 (공통 기본기 4줄·4인 AI 조직도·강점별 롤·집사 승인/하루 상한 규칙·FAQ, 캐러셀 10장) |
+| `posts/p14-child-friend-ai-talk.html` | 아빠도 고민 중입니다 P14 — 초등 아이 친구 고민, AI에게 먼저 털어놓을 때 부모가 시작하는 대화 3단계 (이용 연령·보호자 확인·AI에 남기면 안 되는 것 3줄·복사용 프롬프트 3종·점검표 8항목·저장 카드) |
 | `about.html` | 소개 |
 | `privacy.html` | 개인정보처리방침 (Google AdSense 쿠키 안내 포함) |
 | `contact.html` | 문의 (wgs18roshalde@gmail.com) |
