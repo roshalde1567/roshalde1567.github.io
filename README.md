@@ -37,6 +37,7 @@
 | `posts/18-ai-three-promises.html` | 18화 가이드 — 겨울방학 아이 AI 사용, 부모가 먼저 알려 둘 3가지 약속 |
 | `posts/19-christmas-zero-won-card.html` | 19화 가이드 — 크리스마스·연말, 아이와 AI로 0원 카드 만들기 |
 | `posts/20-year-end-family-reflection.html` | 20화 가이드 — 새해 전날, 가족이 함께 쓰는 '올해 잘한 일 3가지' AI 회고 |
+| `posts/21-new-year-ai-routine.html` | 21화 가이드 — 새해 첫 주, 가족이 함께 굴리는 AI 루틴 3가지 |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `posts/p13-xma01-snowglobe-making.html` | AI 3D 제작기 — AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 (XMA01, 실측 69메시·4,167,038 tris) |
 | `posts/meshy-yearend-six-friends-making.html` | AI 3D 제작기 — Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 (실측 6메시·12,491 tris, 공유 1K 디퓨즈, Godot 4.8 정적 임포트 / 제휴 고지·메시 연말 코드 XMASGIFT70·HAMAKIM 조건 포함) |
