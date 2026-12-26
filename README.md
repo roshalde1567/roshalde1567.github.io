@@ -39,6 +39,7 @@
 | `posts/20-year-end-family-reflection.html` | 20화 가이드 — 새해 전날, 가족이 함께 쓰는 '올해 잘한 일 3가지' AI 회고 |
 | `posts/21-new-year-ai-routine.html` | 21화 가이드 — 새해 첫 주, 가족이 함께 굴리는 AI 루틴 3가지 |
 | `posts/22-wife-phone-ai.html` | 22화 가이드 — 밤마다 휴대폰 보며 웃는 아내, 알고 보니 상대가 AI였다 (요즘 유행하는 AI 채팅·40~50대가 빠지는 이유 4가지·건강한 선 3가지·복사용 프롬프트 3종·30초 점검표·FAQ 4문) |
+| `posts/23-veranda-condensation.html` | 23화 가이드 — 겨울철 베란다 결로·창문 곰팡이, 초보 아빠가 AI한테 먼저 물어보는 순서 4단계 (물기·곰팡이 구분→물기 흡수→환기·제습·코킹 점검→임대·자가 선 긋기·복사용 프롬프트 3종·30초 점검표·표 3개·FAQ 4문·쿠팡 파트너스 보조 팁 1곳) |
 | `posts/mossbound-sentinel-making.html` | AI 3D 제작기 — Meshy로 수호상 소품 15종 뽑아 Blender에서 나누기 (실측 16메시 44,000 tris) |
 | `posts/p13-xma01-snowglobe-making.html` | AI 3D 제작기 — AI 3D 스노우글로브 유리 돔, 블렌더에서 진짜 투명 유리로 고친 과정 (XMA01, 실측 69메시·4,167,038 tris) |
 | `posts/meshy-yearend-six-friends-making.html` | AI 3D 제작기 — Meshy 이미지→3D 한 번으로 여섯 마리, Blender에서 나누기 (실측 6메시·12,491 tris, 공유 1K 디퓨즈, Godot 4.8 정적 임포트 / 제휴 고지·메시 연말 코드 XMASGIFT70·HAMAKIM 조건 포함) |
