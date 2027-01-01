@@ -1,0 +1,22 @@
+/* 2027 레이아웃 컬러 A안 (UD-20270101-01) — 33화부터 신규 글 전용
+   적용 범위: body.theme-2027 이 붙은 신규 포스트만. 기존 글(style.css)은 바꾸지 않는다.
+   - Primary Accent: #8F2D3A (Deep Burgundy Garnet)
+   - Background: #FAF6F0 (Warm Ivory Paper)
+   - Typography / Ink: #231F20 (Deep Charcoal Ink)
+   - Callout / Sub-box: #EFE4DF (Soft Rose-Sand)
+   파생 중간톤: 선 #E2D5CC · 보조 글자 #6E635E · 박스 종이 #FFFDFA */
+
+body.theme-2027 {
+  --bg: #FAF6F0;
+  --surface: #FFFDFA;
+  --surface-2: #EFE4DF;
+  --ink: #231F20;
+  --muted: #6E635E;
+  --brand: #8F2D3A;
+  --brand-ink: #8F2D3A;
+  --brand-soft: #EFE4DF;
+  --accent: #EFE4DF;
+  --line: #E2D5CC;
+  --header-bg: rgba(250, 246, 240, 0.9);
+  --shadow: 0 10px 30px rgba(35, 31, 32, 0.08);
+}
